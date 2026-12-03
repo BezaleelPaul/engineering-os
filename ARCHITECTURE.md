@@ -125,6 +125,14 @@ added after "make the test suite able to fail" matched chip DFT (`semi.dft`,
 because its title contains "Test") instead of `se.testing`. The lesson: a plan
 that cannot be executed should not outrank one that can.
 
+A second matcher lesson from the AI chain: `"train a deep learning model and
+check gradients"` matched `ai.math-foundations`, not `ai.deep-learning`, because
+the word *gradients* is stronger in the math skill. Rewording to
+`"train a neural network with gradient descent"` matched correctly. Keyword
+scoring cannot infer intent; this is the concrete case for `ModelRouter`, and the
+reason its evaluation set must include objectives where the target is not the
+most literally-matching word.
+
 A registry fix landed alongside it: skill identity is the directory name, not
 frontmatter `name`. Several third-party Flutter skills declare a generic
 `name` (`animations`, `bloc`) in a prefixed directory (`vgv-animations`), which

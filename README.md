@@ -135,6 +135,26 @@ project 5: verified                  # 6/6 tasks, 0 assumptions
 Two independent chains now verify end-to-end: physics → circuits → logic → PCB,
 and discrete math → algorithms → architecture → testing.
 
+### Third chain (AI)
+
+```
+$ engos plan "train a neural network with gradient descent" --depth 3
+1. [verify] cs.discrete-mathematics  -> discrete-mathematics
+2. [verify] ai.math-foundations      -> ml-math-foundations
+3. [verify] cs.data-structures       -> algorithm-selection
+4. [verify] cs.algorithms            -> algorithm-selection
+5. [verify] ai.deep-learning         -> deep-learning-training
+
+$ engos work --limit 8
+project 6: verified                  # 5/5 tasks
+
+$ engos start "evaluate a classifier with precision and recall" --name ai-eval --depth 3
+$ engos work
+project 7: verified                  # 3/3 tasks
+```
+
+Three domains now verify with the same substrate: hardware, software, AI.
+
 ## Design rules
 
 1. Skills are capabilities; specialists are roles. A role loads skills; it is not
