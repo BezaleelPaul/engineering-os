@@ -585,6 +585,18 @@ project 96: verified   # impeller scale-up, 10/10
 the first batch carried through: `X + r ≤ 1` is the same arithmetic in the reactor
 sizing and the flowsheet balance.
 
+### Aerospace opens
+
+```
+project 97: verified    # wing lift, 5/5
+project 98: verified    # column buckling, 8/8
+project 99: verified    # DAL mapping, 12/12
+project 100: verified   # thrust and TSFC, 6/6
+```
+
+Aerospace is **4/8**. Flight dynamics, space systems and certification are ready;
+GNC follows flight dynamics, so the last four form one chain.
+
 ## Planning (no model in the loop)
 
 Planning is deterministic: title/id scoring over the taxonomy, with skill text as
