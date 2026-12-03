@@ -335,7 +335,19 @@ $ engos plan "size a motor and gearbox for a robot joint" --depth 3
 project 25: verified                 # 6/6
 ```
 
-**Electrical is 7/7 — the second complete division** after engineering tools.
+**Electrical is 7/7.**
+
+### Computer science complete
+
+```
+$ engos plan "design a small configuration language" --depth 1
+1. cs.discrete-mathematics -> discrete-mathematics
+2. cs.programming-languages -> programming-languages
+project 26: verified                 # 2/2
+```
+
+**Computer science is 7/7**, the fourth complete division after software,
+electrical and tools.
 
 ## Planning (no model in the loop)
 
@@ -353,7 +365,7 @@ is kept in `benchmarks/results/` and the 20 objectives remain a held-out test se
 
 ```
 $ engos coverage
-represented 146/146 (100.0%)  executable 55 (37.7%)  scaffolds 91  missing 0
+represented 146/146 (100.0%)  executable 56 (38.4%)  scaffolds 90  missing 0
 ```
 
 *Represented* means the taxonomy maps the subdomain and a scaffold exists.
