@@ -49,3 +49,14 @@ def test_invalid_yaml_frontmatter_still_indexed(tmp_path):
     assert loaded is not None
     assert loaded["id"] == "loose-skill"
     assert "broken" in loaded["description"]
+
+
+def test_directory_name_wins_over_mismatched_frontmatter(tmp_path):
+    skill = tmp_path / "catalog" / "01-computer-science" / "vgv-animations"
+    (skill / "tools").mkdir(parents=True)
+    (skill / "SKILL.md").write_text(
+        "---\nname: animations\ndescription: Flutter animation guidance for test.\n---\n\n"
+        "# 1. X\n")
+    loaded = registry.load_skill(skill)
+    assert loaded["id"] == "vgv-animations"
+    assert loaded["name"] == "animations"

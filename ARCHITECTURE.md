@@ -119,9 +119,17 @@ The loop is implemented in `engos/orchestrator.py`. Four rules define it:
 4. **Uncovered prerequisites block.** "No skill covers X" is a real answer; the
    plan becomes a work order for authoring, not a fake success.
 
-Planning matches objectives with a deterministic title/id scorer (body matches
-count less). This is deliberately not semantic search: a mis-planned objective
-should fail visibly, not silently pick a plausible-sounding wrong division.
+Planning matches objectives with a deterministic scorer: title/id match 3,
+covering-skill description match 2, competency body match 1. Skill coverage was
+added after "make the test suite able to fail" matched chip DFT (`semi.dft`,
+because its title contains "Test") instead of `se.testing`. The lesson: a plan
+that cannot be executed should not outrank one that can.
+
+A registry fix landed alongside it: skill identity is the directory name, not
+frontmatter `name`. Several third-party Flutter skills declare a generic
+`name` (`animations`, `bloc`) in a prefixed directory (`vgv-animations`), which
+collapsed distinct skills under one id. The catalog addresses skills by
+directory; the registry now does too.
 
 Project states: `planned → active → verified | partial | failed`.
 

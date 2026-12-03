@@ -83,27 +83,42 @@ def _token_hit(token: str, words: set[str]) -> bool:
     return len(token) >= 4 and any(w.startswith(token) for w in words)
 
 
-def score_subdomain(sub: dict, tokens: list[str]) -> int:
-    """Title/id matches weigh 3, competency body matches weigh 1."""
+def score_subdomain(sub: dict, tokens: list[str], skill_text: str = "") -> int:
+    """Title/id match 3, covering-skill text 2, competency body 1."""
     strong = _words(sub["id"].replace(".", " ").replace("-", " ")) | _words(sub["title"])
+    skills = _words(skill_text)
     body = _words(" ".join(sub["levels"].values()))
     score = 0
     for token in tokens:
         if _token_hit(token, strong):
             score += 3
+        elif _token_hit(token, skills):
+            score += 2
         elif _token_hit(token, body):
             score += 1
     return score
+
+
+def _skill_text(conn) -> dict[str, str]:
+    """Subdomain id -> descriptions of the skills that cover it."""
+    texts: dict[str, str] = {}
+    for row in conn.execute("SELECT taxonomy, description FROM skills"):
+        for ref in filter(None, (row["taxonomy"] or "").split(",")):
+            ref = ref.strip()
+            if ref:
+                texts[ref] = (texts.get(ref, "") + " " + (row["description"] or "")).strip()
+    return texts
 
 
 def match_subdomains(conn, taxonomy: dict, objective: str) -> list[str]:
     tokens = _tokens(objective)
     if not tokens:
         return []
+    skill_text = _skill_text(conn)
     scored = []
     for div in taxonomy["divisions"]:
         for order, sub in enumerate(div["subdomains"]):
-            score = score_subdomain(sub, tokens)
+            score = score_subdomain(sub, tokens, skill_text.get(sub["id"], ""))
             if score >= 2:
                 scored.append((score, order, sub["id"]))
     scored.sort(key=lambda x: (-x[0], x[1]))

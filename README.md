@@ -117,6 +117,24 @@ project 3: verified
 Four capability suites, zero assumptions, zero gaps. The same objective ended
 `partial` yesterday because the two foundation skills did not exist yet.
 
+### Second chain (software)
+
+```
+$ engos plan "make the test suite able to fail" --depth 4
+1. [verify] cs.discrete-mathematics  -> discrete-mathematics
+2. [verify] cs.data-structures       -> algorithm-selection
+3. [verify] cs.algorithms            -> algorithm-selection
+4. [verify] se.architecture          -> software-architecture
+5. [verify] se.design-patterns       -> design-patterns
+6. [verify] se.testing               -> testing
+
+$ engos work --limit 8
+project 5: verified                  # 6/6 tasks, 0 assumptions
+```
+
+Two independent chains now verify end-to-end: physics → circuits → logic → PCB,
+and discrete math → algorithms → architecture → testing.
+
 ## Design rules
 
 1. Skills are capabilities; specialists are roles. A role loads skills; it is not

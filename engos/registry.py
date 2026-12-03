@@ -50,6 +50,8 @@ def load_skill(skill_dir: Path) -> dict | None:
         meta, body = loose_frontmatter(match.group(1)), text[match.end():]
         if not meta.get("name"):
             return None
+    # Directory name is the stable identity; the catalog addresses skills by it.
+    # Frontmatter `name` is display metadata and may differ in third-party skills.
     name = meta.get("name") or skill_dir.name
     meta_path = skill_dir / "metadata.yaml"
     metadata: dict = {}
@@ -59,7 +61,7 @@ def load_skill(skill_dir: Path) -> dict | None:
         except yaml.YAMLError:
             metadata = {}
     return {
-        "id": name,
+        "id": skill_dir.name,
         "name": name,
         "division": metadata.get("division") or skill_dir.parent.name,
         "level": int(metadata.get("level", 0) or 0),
