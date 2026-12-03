@@ -517,8 +517,20 @@ project 71: verified   # task schedulability, 9/9
 project 72: verified   # lifting index, 5/5
 ```
 
-Industrial is **5/8**. Production planning, supply chain and simulation all depend
-on operations research and are ready now.
+Industrial is **8/8**, the fourteenth complete division.
+
+### Hardware opens
+
+```
+project 76: verified   # execution time, 6/6
+project 77: verified   # pipeline CPI, 7/7
+project 78: verified   # roofline, 8/8
+project 79: verified   # thermal budget, 5/5
+```
+
+Hardware is **4/8**. Memory, I/O, motherboard integration and bring-up depend on
+the architecture skill and are reachable now; `hw.thermal-mechanical` also unblocks
+`semi.packaging`.
 
 ## Planning (no model in the loop)
 
