@@ -378,7 +378,7 @@ $ engos plan "budget the control loop latency for a mechatronic device" --depth 
 project 31: verified                 # 14/14
 ```
 
-Seven complete divisions: computer science, software, electrical, robotics,
+Eight complete divisions: computer science, software, AI, electrical, robotics,
 cross-disciplinary, research and tools.
 
 ### Robotics: estimation, SLAM, planning
@@ -409,6 +409,19 @@ project 38: verified   # policy evaluation, 16/16
 **Robotics is 9/9**, the seventh complete division. `mech.machine-design` and
 `ai.reinforcement-learning` also open mechanical and AI, now 4/8 each.
 
+### AI: language, vision, operations, agents
+
+```
+project 39: verified   # tokenizer and context cost, 6/6
+project 40: verified   # conv shapes and IoU, 6/6
+project 41: verified   # drift and rollback, 11/11
+project 42: verified   # agent trajectory, 10/10
+```
+
+**AI is 8/8**, the eighth complete division. Four skills did it because the two
+deep-learning foundations were already verified — the same leverage that closed
+robotics.
+
 ## Planning (no model in the loop)
 
 Planning is deterministic: title/id scoring over the taxonomy, with skill text as
@@ -425,7 +438,7 @@ is kept in `benchmarks/results/` and the 20 objectives remain a held-out test se
 
 ```
 $ engos coverage
-represented 146/146 (100.0%)  executable 73 (50.0%)  scaffolds 73  missing 0
+represented 146/146 (100.0%)  executable 77 (52.7%)  scaffolds 69  missing 0
 ```
 
 *Represented* means the taxonomy maps the subdomain and a scaffold exists.
