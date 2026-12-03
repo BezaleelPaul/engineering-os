@@ -378,8 +378,9 @@ $ engos plan "budget the control loop latency for a mechatronic device" --depth 
 project 31: verified                 # 14/14
 ```
 
-Eleven complete divisions: computer science, software, AI, electrical, electronics,
-mechanical, materials, robotics, cross-disciplinary, research and tools.
+Twelve complete divisions: computer science, software, AI, data, electrical,
+electronics, mechanical, materials, robotics, cross-disciplinary, research and
+tools.
 
 ### Robotics: estimation, SLAM, planning
 
@@ -473,9 +474,20 @@ project 57: verified   # storage engine, 6/6
 project 58: verified   # DAG pipeline, 5/5
 ```
 
-Data is **4/8**. The remaining four — analytics modelling, streaming, distributed
-data and governance — depend on these and on networking, statistics and
-application security, all already verified.
+And closes:
+
+```
+project 59: verified   # ratio metric, 7/7
+project 60: verified   # late events, 7/7
+project 61: verified   # quorum R/W, 8/8
+project 62: verified   # data contract, 12/12
+```
+
+**Data is 8/8**, the twelfth complete division. The matcher needed rephrasing twice
+more — "strong consistency" matched ceramic alloys, "data contract" matched
+`api-design` — so the objectives name the objects (`replication quorum R and W`,
+`schema compatibility freshness and volume`). Three divisions have now exposed the
+same weakness: keyword scoring over shared English words.
 
 ## Planning (no model in the loop)
 
@@ -493,7 +505,7 @@ is kept in `benchmarks/results/` and the 20 objectives remain a held-out test se
 
 ```
 $ engos coverage
-represented 146/146 (100.0%)  executable 92 (63.0%)  scaffolds 54  missing 0
+represented 146/146 (100.0%)  executable 96 (65.8%)  scaffolds 50  missing 0
 ```
 
 *Represented* means the taxonomy maps the subdomain and a scaffold exists.
