@@ -390,8 +390,17 @@ project 33: verified                 # 10/10
 ```
 
 Projects 32 and 34 verified the estimation and planning halves of the same chain.
-Robotics is now **5/9** — the two hardest foundations (kinematics and control)
-carry the rest.
+
+Middleware and safety closed the next two:
+
+```
+project 35: verified   # QoS diagnosis, 5/5
+project 36: verified   # required PL, 13/13
+```
+
+Robotics is now **7/9**. The two remaining subdomains each need one foundation:
+`rob.actuators` needs `mech.machine-design`, `rob.robot-learning` needs
+`ai.reinforcement-learning` — both open another division.
 
 ## Planning (no model in the loop)
 
@@ -409,7 +418,7 @@ is kept in `benchmarks/results/` and the 20 objectives remain a held-out test se
 
 ```
 $ engos coverage
-represented 146/146 (100.0%)  executable 67 (45.9%)  scaffolds 79  missing 0
+represented 146/146 (100.0%)  executable 69 (47.3%)  scaffolds 77  missing 0
 ```
 
 *Represented* means the taxonomy maps the subdomain and a scaffold exists.
