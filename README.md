@@ -381,6 +381,18 @@ project 31: verified                 # 14/14
 Six complete divisions: computer science, software, electrical, cross-disciplinary,
 research and tools.
 
+### Robotics: estimation, SLAM, planning
+
+```
+$ engos plan "evaluate SLAM trajectory error against ground truth" --depth 8
+... 10 tasks, 0 gaps
+project 33: verified                 # 10/10
+```
+
+Projects 32 and 34 verified the estimation and planning halves of the same chain.
+Robotics is now **5/9** — the two hardest foundations (kinematics and control)
+carry the rest.
+
 ## Planning (no model in the loop)
 
 Planning is deterministic: title/id scoring over the taxonomy, with skill text as
@@ -397,7 +409,7 @@ is kept in `benchmarks/results/` and the 20 objectives remain a held-out test se
 
 ```
 $ engos coverage
-represented 146/146 (100.0%)  executable 64 (43.8%)  scaffolds 82  missing 0
+represented 146/146 (100.0%)  executable 67 (45.9%)  scaffolds 79  missing 0
 ```
 
 *Represented* means the taxonomy maps the subdomain and a scaffold exists.
