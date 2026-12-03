@@ -306,8 +306,22 @@ $ engos plan "design a 24V to 12V buck converter" --depth 3
 project 23: verified                 # 5/5
 ```
 
-`ee.electrical-safety` is now ready; it and `tool.lab-safety` are the last two
-skills in the electrical/tools tail.
+`ee.electrical-safety` and `tool.lab-safety` complete the tail:
+
+```
+$ engos plan "plan safe work on a 230V supply" --depth 5
+1. xd.applied-physics      -> applied-physics
+2. ee.circuit-fundamentals -> circuit-analysis
+3. ee.analog-electronics   -> analog-electronics
+4. ee.magnetics            -> magnetics
+5. ee.power-electronics    -> power-electronics
+6. ee.electrical-safety    -> electrical-safety
+7. tool.lab-safety         -> lab-safety
+project 24: verified                 # 7/7
+```
+
+Division 19 is now **complete (6/6)**; electrical is 6/7 with only
+`ee.electric-machines` left.
 
 ## Planning (no model in the loop)
 
@@ -325,7 +339,7 @@ is kept in `benchmarks/results/` and the 20 objectives remain a held-out test se
 
 ```
 $ engos coverage
-represented 146/146 (100.0%)  executable 52 (35.6%)  scaffolds 94  missing 0
+represented 146/146 (100.0%)  executable 54 (37.0%)  scaffolds 92  missing 0
 ```
 
 *Represented* means the taxonomy maps the subdomain and a scaffold exists.
