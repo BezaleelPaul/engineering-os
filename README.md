@@ -360,6 +360,19 @@ project 27: verified                 # 2/2
 
 **Division 18 is 6/6**, the fifth complete division.
 
+### Economics, sustainability, human factors
+
+```
+project 28: verified   # NPV decision, 4/4
+project 29: verified   # carbon comparison, 6/6
+project 30: verified   # task success, 4/4
+```
+
+Division 17 is now **6/7**: only `xd.mechatronics` remains, and it needs
+`el.microcontrollers` and `rob.dynamics-control` — two foundations before the
+integration skill. This is the one place my earlier estimate was wrong: the three
+ready skills could not close the division.
+
 ## Planning (no model in the loop)
 
 Planning is deterministic: title/id scoring over the taxonomy, with skill text as
@@ -376,7 +389,7 @@ is kept in `benchmarks/results/` and the 20 objectives remain a held-out test se
 
 ```
 $ engos coverage
-represented 146/146 (100.0%)  executable 57 (39.0%)  scaffolds 89  missing 0
+represented 146/146 (100.0%)  executable 60 (41.1%)  scaffolds 86  missing 0
 ```
 
 *Represented* means the taxonomy maps the subdomain and a scaffold exists.
