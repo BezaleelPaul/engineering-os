@@ -33,13 +33,23 @@ class Task:
 
 
 def _best_skill(conn, subdomain: str) -> dict | None:
-    row = conn.execute(
-        "SELECT id, level, status FROM skills "
-        "WHERE ',' || taxonomy || ',' LIKE ? "
-        "ORDER BY (status='active') DESC, level DESC, id LIMIT 1",
+    """Most specific active skill wins; level breaks ties between equals.
+
+    A skill that lists five taxonomy refs is a broad umbrella; one that lists a
+    single ref is the specialist for that subdomain.
+    """
+    rows = conn.execute(
+        "SELECT id, level, status, taxonomy FROM skills "
+        "WHERE ',' || taxonomy || ',' LIKE ?",
         (f"%,{subdomain},%",),
-    ).fetchone()
-    return dict(row) if row else None
+    ).fetchall()
+    if not rows:
+        return None
+    def rank(row):
+        refs = [r for r in (row["taxonomy"] or "").split(",") if r.strip()]
+        return (row["status"] != "active", len(refs), -(row["level"] or 0), row["id"])
+    best = sorted(rows, key=rank)[0]
+    return {"id": best["id"], "level": best["level"], "status": best["status"]}
 
 
 def topo_subset(taxonomy: dict, ids: set[str]) -> list[str]:

@@ -274,6 +274,26 @@ The chain needed two skills, not one: `mat.mechanical-behavior` unlocked the
 prerequisites, but the target itself still required `mech.materials-mechanics`.
 The graph said so before any work started.
 
+### Quality and review
+
+```
+$ engos plan "set up statistical process control and capability" --depth 3
+  ... res.statistics -> statistical-inference
+  ... ind.quality-engineering -> quality-engineering
+project 21: verified                 # 4/4
+
+$ engos plan "review a manuscript and write a referee report" --depth 3
+  ... res.literature-review -> engineering-attribution
+  ... res.statistics -> statistical-inference
+  ... res.peer-review -> peer-review
+project 22: verified                 # 5/5
+```
+
+Two planner fixes came out of this: the most specific skill now wins (a skill
+with one `taxonomy_ref` beats an umbrella skill with three), and `res.statistics`
+now resolves to `statistical-inference` rather than the QA skill that also
+mentions it.
+
 ## Planning (no model in the loop)
 
 Planning is deterministic: title/id scoring over the taxonomy, with skill text as
@@ -290,7 +310,7 @@ is kept in `benchmarks/results/` and the 20 objectives remain a held-out test se
 
 ```
 $ engos coverage
-represented 146/146 (100.0%)  executable 48 (32.9%)  scaffolds 98  missing 0
+represented 146/146 (100.0%)  executable 49 (33.6%)  scaffolds 97  missing 0
 ```
 
 *Represented* means the taxonomy maps the subdomain and a scaffold exists.

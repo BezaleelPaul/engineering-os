@@ -49,3 +49,14 @@ def test_topo_subset_detects_cycle():
                                     "prerequisites": ["a.x"], "sources": []}]}]}
     with pytest.raises(ValueError, match="cycle"):
         plan.topo_subset(taxonomy, {"a.x", "a.y"})
+
+
+def test_most_specific_skill_wins(env, skill_factory):
+    # A broad skill and a specialist cover the same subdomain; the specialist wins.
+    skill_factory(env, "01-computer-science", "broad-tools",
+                  ["cs.algorithms", "cs.data-structures"], level=4)
+    skill_factory(env, "01-computer-science", "algorithm-selection",
+                  ["cs.algorithms"], level=2)
+    body = plan.build(env["conn"], env["taxonomy"], "algorithm selection", depth=1)
+    target = next(t for t in body["tasks"] if t["subdomain"] == "cs.algorithms")
+    assert target["skill"] == "algorithm-selection"
