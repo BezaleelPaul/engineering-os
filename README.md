@@ -561,6 +561,18 @@ project 89: verified   # yield model, 9/9
 already covered two of its subdomains, so six skills closed it — and only after
 `hw.thermal-mechanical` unblocked packaging.
 
+### Chemical opens
+
+```
+project 90: verified   # recycle balance, 3/3
+project 91: verified   # tube HTC, 6/6
+project 92: verified   # PID tuning, 7/7
+project 93: verified   # LOPA and SIL, 9/9
+```
+
+Chemical is **5/8**. Reaction engineering and separations are ready; scale-up follows
+from both.
+
 ## Planning (no model in the loop)
 
 Planning is deterministic: title/id scoring over the taxonomy, with skill text as
