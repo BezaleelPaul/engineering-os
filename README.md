@@ -368,10 +368,18 @@ project 29: verified   # carbon comparison, 6/6
 project 30: verified   # task success, 4/4
 ```
 
-Division 17 is now **6/7**: only `xd.mechatronics` remains, and it needs
-`el.microcontrollers` and `rob.dynamics-control` — two foundations before the
-integration skill. This is the one place my earlier estimate was wrong: the three
-ready skills could not close the division.
+Division 17 is now **7/7**: the mechatronics chain needed four skills —
+microcontrollers, kinematics, dynamics control and the integration skill — not the
+three I first estimated. It also opened robotics at 2/9.
+
+```
+$ engos plan "budget the control loop latency for a mechatronic device" --depth 7
+... 14 tasks, 0 gaps
+project 31: verified                 # 14/14
+```
+
+Six complete divisions: computer science, software, electrical, cross-disciplinary,
+research and tools.
 
 ## Planning (no model in the loop)
 
@@ -389,7 +397,7 @@ is kept in `benchmarks/results/` and the 20 objectives remain a held-out test se
 
 ```
 $ engos coverage
-represented 146/146 (100.0%)  executable 60 (41.1%)  scaffolds 86  missing 0
+represented 146/146 (100.0%)  executable 64 (43.8%)  scaffolds 82  missing 0
 ```
 
 *Represented* means the taxonomy maps the subdomain and a scaffold exists.
