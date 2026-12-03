@@ -155,6 +155,32 @@ project 7: verified                  # 3/3 tasks
 
 Three domains now verify with the same substrate: hardware, software, AI.
 
+## Planning router (opt-in, measured)
+
+```sh
+engos plan "..." --router ollama          # local model via Ollama
+python3 scripts/eval_router.py            # keyword baseline
+python3 scripts/eval_router.py --router ollama
+```
+
+Candidate selection is two-stage: keyword scoring narrows 146 subdomains to 12,
+then the model picks from that list. Any failure (model down, prose output,
+unknown id) falls back to the keyword matcher.
+
+Baseline on the 20-objective set (`benchmarks/objectives.json`):
+
+| Stratum | Keyword accuracy |
+|---|---:|
+| easy (8) | 100% |
+| adversarial (6) | 83% |
+| multi-domain (6) | 17% |
+| **all** | **70%** |
+
+The multi-domain failures are instructive: "audit an ERC20 token" picks
+`res.literature-review`, "set up CI" picks `se.testing`, "size a heatsink" picks
+`hw.cpu-microarchitecture`. Intent is not the same as topic. This is the number
+the router has to beat.
+
 ## Design rules
 
 1. Skills are capabilities; specialists are roles. A role loads skills; it is not

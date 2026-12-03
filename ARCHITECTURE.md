@@ -76,7 +76,7 @@ capabilities, not agents.
 | Memory | **implemented** — evidence-tagged records, retrieval, guard on `verified` |
 | Capability runtime | **implemented** — sandboxed `tools/` execution with run log |
 | Specialist teams | **implemented (deterministic)** — objective → skills → roles; no LLM |
-| Intelligence | **interface only** — `ModelRouter` protocol, no provider binding |
+| Intelligence | **implemented (opt-in)** — `OllamaRouter` over HTTP; keyword fallback stays the default |
 | Orchestrator | **implemented** — plan → execute → verify → remember, project state, resumable |
 | Research lab | out of scope for v1 |
 
@@ -89,6 +89,23 @@ capabilities, not agents.
 
 Each requires the previous layer to have measured evidence. Building them now
 would produce a demo, not an operating system.
+
+## Addendum — the router is measured, not assumed
+
+`ModelRouter` is implemented against Ollama's `/api/chat` with `temperature=0`,
+a timeout, and no provider SDK. It is **opt-in** (`--router ollama`); the
+deterministic matcher remains the default.
+
+Planning is a two-stage process: keyword scoring produces 12 candidates, then the
+model picks up to 3 ids from that list. If the model is unavailable, returns
+prose, or names an id outside the candidates, the plan falls back to keywords.
+A model outage degrades planning quality; it cannot break the OS.
+
+`benchmarks/objectives.json` holds 20 objectives in three strata: easy,
+adversarial (where the literal keyword is the wrong answer), and multi-domain.
+`scripts/eval_router.py` reports top-1 accuracy per stratum for both arms. The
+keyword baseline is recorded before the router is allowed to gate anything; a
+router that cannot beat it on the adversarial half does not ship.
 
 ## Success criteria for v1
 

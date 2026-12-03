@@ -9,6 +9,7 @@ Ordering is the competency graph: no task is attempted before its prerequisites.
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass, asdict
 
@@ -110,6 +111,58 @@ def _skill_text(conn) -> dict[str, str]:
     return texts
 
 
+def _candidates(conn, taxonomy: dict, objective: str, limit: int = 12) -> list[dict]:
+    tokens = _tokens(objective)
+    skill_text = _skill_text(conn)
+    scored = []
+    index = graph.by_id(taxonomy)
+    for div in taxonomy["divisions"]:
+        for order, sub in enumerate(div["subdomains"]):
+            score = score_subdomain(sub, tokens, skill_text.get(sub["id"], ""))
+            scored.append((score, order, sub["id"]))
+    scored.sort(key=lambda x: (-x[0], x[1]))
+    picked = [sid for score, _, sid in scored if score > 0][:limit]
+    return [{"id": sid, "title": index[sid]["title"],
+             "hint": index[sid]["levels"]["intermediate"][:160]} for sid in picked]
+
+
+def select_with_router(conn, taxonomy: dict, objective: str, router,
+                       limit: int = 3) -> list[str]:
+    """Ask a model to pick from keyword-prefiltered candidates.
+
+    Returns [] when the model is unavailable, returns nothing usable, or picks
+    ids outside the candidate set. The caller then falls back to keywords.
+    """
+    candidates = _candidates(conn, taxonomy, objective, limit=12)
+    if not candidates:
+        return []
+    listing = "\n".join(f"- {c['id']}: {c['title']} — {c['hint']}"
+                         for c in candidates)
+    system = ("You route engineering objectives to taxonomy subdomains. "
+              "Reply with ONLY a JSON array of ids from the list, best first, "
+              f"at most {limit}. No prose.")
+    prompt = f"Objective: {objective}\n\nCandidates:\n{listing}"
+    try:
+        text = router.complete(system=system, prompt=prompt, max_tokens=200)
+    except Exception:
+        return []
+    allowed = {c["id"] for c in candidates}
+    found: list[str] = []
+    match = re.search(r"\[.*?\]", text, re.DOTALL)
+    if match:
+        try:
+            parsed = json.loads(match.group(0))
+            if isinstance(parsed, list):
+                found = [str(x) for x in parsed if str(x) in allowed]
+        except json.JSONDecodeError:
+            found = []
+    if not found:
+        # tolerate a model that answers with bare ids, one per line
+        found = [sid for sid in allowed if sid in text]
+        found.sort(key=lambda sid: text.index(sid))
+    return found[:limit]
+
+
 def match_subdomains(conn, taxonomy: dict, objective: str) -> list[str]:
     tokens = _tokens(objective)
     if not tokens:
@@ -143,12 +196,22 @@ def _with_prerequisites(index: dict, sid: str, depth: int) -> set[str]:
 
 
 def build(conn, taxonomy: dict, objective: str, max_tasks: int = 16,
-          depth: int = 1, matches: int = MAX_MATCHES) -> dict:
+          depth: int = 1, matches: int = MAX_MATCHES, router=None) -> dict:
     index = graph.by_id(taxonomy)
-    all_matches = [m for m in match_subdomains(conn, taxonomy, objective) if m in index]
-    matched = all_matches[:max(1, matches)]
+    matched_by = "keyword"
+    matched: list[str] = []
+    if router is not None:
+        selected = [m for m in select_with_router(conn, taxonomy, objective, router)
+                    if m in index]
+        if selected:
+            matched = selected[:max(1, matches)]
+            matched_by = "router"
     if not matched:
-        return {"objective": objective, "matched": [], "tasks": []}
+        matched = [m for m in match_subdomains(conn, taxonomy, objective)
+                   if m in index][:max(1, matches)]
+    if not matched:
+        return {"objective": objective, "matched": [], "tasks": [],
+                "matched_by": matched_by}
 
     ids: set[str] = set()
     for sid in matched:
@@ -181,5 +244,5 @@ def build(conn, taxonomy: dict, objective: str, max_tasks: int = 16,
             reason=None if skill else "no skill covers this subdomain",
         ))
 
-    return {"objective": objective, "matched": matched,
+    return {"objective": objective, "matched": matched, "matched_by": matched_by,
             "depth": depth, "tasks": [t.to_dict() for t in tasks]}

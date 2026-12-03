@@ -1,0 +1,24 @@
+[
+  {"objective": "design a controlled impedance USB board", "expected": "el.pcb-design", "stratum": "easy"},
+  {"objective": "make the test suite able to fail", "expected": "se.testing", "stratum": "easy"},
+  {"objective": "train a neural network with gradient descent", "expected": "ai.deep-learning", "stratum": "easy"},
+  {"objective": "size a resistor divider", "expected": "ee.circuit-fundamentals", "stratum": "easy"},
+  {"objective": "find import cycles in a package", "expected": "se.architecture", "stratum": "easy"},
+  {"objective": "evaluate a classifier with precision and recall", "expected": "ai.classical-ml", "stratum": "easy"},
+  {"objective": "compute a modular inverse", "expected": "cs.discrete-mathematics", "stratum": "easy"},
+  {"objective": "check the units of a watt calculation", "expected": "xd.applied-physics", "stratum": "easy"},
+
+  {"objective": "train a deep learning model and check gradients", "expected": "ai.deep-learning", "stratum": "adversarial"},
+  {"objective": "prove my RTL has no latches", "expected": "semi.rtl-design", "stratum": "adversarial"},
+  {"objective": "make sure a green test suite can actually fail", "expected": "se.testing", "stratum": "adversarial"},
+  {"objective": "reduce branching in a 12-branch function", "expected": "se.design-patterns", "stratum": "adversarial"},
+  {"objective": "why does my loss go NaN after 2 epochs", "expected": "ai.deep-learning", "stratum": "adversarial"},
+  {"objective": "keep a growing codebase from turning into spaghetti", "expected": "se.architecture", "stratum": "adversarial"},
+
+  {"objective": "ship a clinical ML model with monitoring", "expected": "ai.mlops", "stratum": "multi"},
+  {"objective": "integrate a sensor and motor into a robot arm", "expected": "rob.dynamics-control", "stratum": "multi"},
+  {"objective": "design a low-power PCB for a battery sensor", "expected": "el.pcb-design", "stratum": "multi"},
+  {"objective": "set up CI to run tests on every push", "expected": "se.delivery-devops", "stratum": "multi"},
+  {"objective": "audit an ERC20 token for approval races", "expected": "se.application-security", "stratum": "multi"},
+  {"objective": "size a heatsink for a 65W CPU", "expected": "hw.thermal-mechanical", "stratum": "multi"}
+]
