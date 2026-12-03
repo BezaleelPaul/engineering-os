@@ -1,0 +1,100 @@
+# Engineering OS — Architecture Decision Record (v1)
+
+**Status:** accepted · **Date:** 2026-12-03 · **Owner:** Bezaleel Paul
+
+## Context
+
+We have a validated engineering taxonomy (19 divisions, 146 subdomains, 584
+graded competencies) and a standard for executable skills (Standard v1, 10
+skills, 49 tests). The next temptation is to turn every skill into an agent.
+That is the wrong shape: 2,000 electronics skills would become 2,000 agents,
+each with duplicated context, no shared memory and no way to measure competence.
+
+This record fixes the architecture before more code exists.
+
+## Decision
+
+Build an **Engineering OS**: a substrate with five layers, where skills are
+capabilities, not agents.
+
+```
+            ┌──────────────────────────────┐
+            │        Orchestrator          │  objectives → plans → teams
+            └──────────────┬───────────────┘
+     ┌─────────────────────┼─────────────────────┐
+     │                     │                     │
+┌────▼─────┐        ┌──────▼──────┐       ┌──────▼──────┐
+│Specialist│        │  Capability │       │ Intelligence│
+│  teams   │        │  runtime    │       │  (models)   │
+└────┬─────┘        └──────┬──────┘       └──────┬──────┘
+     │                     │                     │
+     └──────────┬──────────┴──────────┬──────────┘
+                │                     │
+         ┌──────▼──────┐       ┌──────▼──────┐
+         │  Knowledge  │       │   Memory    │
+         │ taxonomy +  │       │ evidence-   │
+         │   skills    │       │ tagged      │
+         └─────────────┘       └─────────────┘
+```
+
+## Non-negotiable decisions
+
+1. **One agent per role, not per skill.** A specialist loads the skills it needs
+   at task time. The taxonomy division is the natural role boundary.
+2. **The competency graph is the scheduler.** Prerequisites decide what can be
+   attempted; readiness is computed, not assumed.
+3. **Memory separates verified from hypothesised.** An AI-generated insight is
+   `hypothesis` until it reaches evidence level 4 (reproduction) or 5
+   (measurement). The store refuses to mark it `verified` otherwise.
+4. **Execution is sandboxed and recorded.** Only `tools/` scripts inside a
+   registered skill run; every run is logged with exit code, duration and output
+   digest.
+5. **No distributed infrastructure yet.** SQLite + FTS5 + local processes. A
+   queue, graph database or vector store is added only when a measured limit is
+   hit.
+6. **Model-independent.** The orchestrator calls a `ModelRouter` interface.
+   LiteLLM/Ollama/hosted models are interchangeable implementations; nothing in
+   the substrate imports a provider SDK.
+7. **Internal first.** The first customer is our own engineering work. The
+   commercial platform is a later deployment of the same substrate, not a fork.
+
+## Deviations from the original sketch (and why)
+
+| Sketch | Chosen here | Reason |
+|---|---|---|
+| NetworkX for the graph | ~60 lines of stdlib DFS | graph is a DAG of ≤200 nodes; a dependency buys nothing yet |
+| Vector store for retrieval | SQLite FTS5 (BM25) | exact technical terms matter more than semantics at this scale; embeddings can be added as a second index |
+| One agent per skill | role agents + skill loading | avoids 2,000 duplicated contexts |
+| Full research lab in v1 | Phase 4, after memory + runtime | a lab without verified memory just produces confident hypotheses |
+
+## Scope of v1 (this repository)
+
+| Layer | v1 status |
+|---|---|
+| Knowledge | **implemented** — index skills + taxonomy, FTS5 search |
+| Competency graph | **implemented** — prereq order, readiness, coverage/gap |
+| Memory | **implemented** — evidence-tagged records, retrieval, guard on `verified` |
+| Capability runtime | **implemented** — sandboxed `tools/` execution with run log |
+| Specialist teams | **implemented (deterministic)** — objective → skills → roles; no LLM |
+| Intelligence | **interface only** — `ModelRouter` protocol, no provider binding |
+| Orchestrator | dependency order + team assembly; no autonomous loop yet |
+| Research lab | out of scope for v1 |
+
+## What we deliberately do not build yet
+
+- A long-running autonomous loop that edits repositories.
+- Automatic skill authoring from web research.
+- A proprietary model or fine-tune.
+- A hosted multi-tenant service.
+
+Each requires the previous layer to have measured evidence. Building them now
+would produce a demo, not an operating system.
+
+## Success criteria for v1
+
+1. `engos index` ingests 780+ skills and 146 subdomains in under 5 seconds.
+2. `engos team "reduce p95 latency of the ingest pipeline"` returns roles with
+   concrete skills and named prerequisite gaps.
+3. A memory record cannot be marked `verified` at evidence level ≤ 3.
+4. Running a non-`tools/` path is refused.
+5. Every claim in this document maps to code and a test.
