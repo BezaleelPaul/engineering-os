@@ -294,6 +294,21 @@ with one `taxonomy_ref` beats an umbrella skill with three), and `res.statistics
 now resolves to `statistical-inference` rather than the QA skill that also
 mentions it.
 
+### Electrical tail, part 1
+
+```
+$ engos plan "design a 24V to 12V buck converter" --depth 3
+1. xd.applied-physics      -> applied-physics
+2. ee.circuit-fundamentals -> circuit-analysis
+3. ee.analog-electronics   -> analog-electronics
+4. ee.magnetics            -> magnetics
+5. ee.power-electronics    -> power-electronics
+project 23: verified                 # 5/5
+```
+
+`ee.electrical-safety` is now ready; it and `tool.lab-safety` are the last two
+skills in the electrical/tools tail.
+
 ## Planning (no model in the loop)
 
 Planning is deterministic: title/id scoring over the taxonomy, with skill text as
@@ -310,7 +325,7 @@ is kept in `benchmarks/results/` and the 20 objectives remain a held-out test se
 
 ```
 $ engos coverage
-represented 146/146 (100.0%)  executable 49 (33.6%)  scaffolds 97  missing 0
+represented 146/146 (100.0%)  executable 52 (35.6%)  scaffolds 94  missing 0
 ```
 
 *Represented* means the taxonomy maps the subdomain and a scaffold exists.
