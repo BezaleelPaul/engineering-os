@@ -378,10 +378,10 @@ $ engos plan "budget the control loop latency for a mechatronic device" --depth 
 project 31: verified                 # 14/14
 ```
 
-Eighteen complete divisions: computer science, software, AI, data, systems,
-hardware, electrical, electronics, semiconductor, mechanical, materials,
-chemical, robotics, industrial, aerospace, cross-disciplinary, research and
-tools.
+Nineteen complete divisions — all of them: computer science, software, AI,
+data, systems, hardware, electrical, electronics, semiconductor, mechanical,
+materials, chemical, civil, robotics, industrial, aerospace, cross-disciplinary,
+research and tools.
 
 ### Robotics: estimation, SLAM, planning
 
@@ -610,6 +610,19 @@ project 104: verified   # certification evidence, 13/13
 **Aerospace is 8/8**, the eighteenth complete division. GNC drew on the robotics
 estimation work from another division — the deepest cross-division prerequisite
 chain in the taxonomy, nineteen tasks.
+
+### Civil completes the taxonomy
+
+```
+project 109: verified   # RC reinforcement, 10/10
+project 110: verified   # bearing capacity, 6/6
+project 111: verified   # stopping sight distance, 9/9
+project 112: verified   # earned value forecast, 5/5
+```
+
+**Civil is 8/8**, the nineteenth and final division. The taxonomy is **146/146
+executable (100%)**, with zero scaffolds and zero missing subdomains. Every one of
+the 584 competencies now has a skill that can be planned, run and verified.
 
 ## Planning (no model in the loop)
 
