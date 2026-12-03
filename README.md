@@ -178,8 +178,14 @@ Baseline on the 20-objective set (`benchmarks/objectives.json`):
 
 The multi-domain failures are instructive: "audit an ERC20 token" picks
 `res.literature-review`, "set up CI" picks `se.testing`, "size a heatsink" picks
-`hw.cpu-microarchitecture`. Intent is not the same as topic. This is the number
-the router has to beat.
+`hw.cpu-microarchitecture`. Intent is not the same as topic.
+
+**Router result (3B local model): 35% overall vs 70% keyword — it fails the
+gate.** Easy regressed 100% → 25%; multi-domain improved 17% → 50%. It stays
+opt-in and experimental, with the evidence in
+[`benchmarks/results/router-2026-12-03.md`](benchmarks/results/router-2026-12-03.md).
+The 20-objective set is now a held-out test set; prompt iteration needs its own
+development set.
 
 ## Design rules
 

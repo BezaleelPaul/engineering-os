@@ -1,0 +1,218 @@
+{
+  "items": 20,
+  "keyword": {
+    "easy": 1.0,
+    "adversarial": 0.8333333333333334,
+    "multi": 0.16666666666666666,
+    "all": 0.7
+  },
+  "router": {
+    "easy": 0.25,
+    "adversarial": 0.3333333333333333,
+    "multi": 0.5,
+    "all": 0.35
+  },
+  "router_mean_seconds": 35.77,
+  "rows": [
+    {
+      "objective": "design a controlled impedance USB board",
+      "expected": "el.pcb-design",
+      "stratum": "easy",
+      "keyword": true,
+      "keyword_pick": "el.pcb-design",
+      "router_seconds": 5.34,
+      "router": true,
+      "router_pick": "el.pcb-design"
+    },
+    {
+      "objective": "make the test suite able to fail",
+      "expected": "se.testing",
+      "stratum": "easy",
+      "keyword": true,
+      "keyword_pick": "se.testing",
+      "router_seconds": 46.77,
+      "router": false,
+      "router_pick": "res.statistics"
+    },
+    {
+      "objective": "train a neural network with gradient descent",
+      "expected": "ai.deep-learning",
+      "stratum": "easy",
+      "keyword": true,
+      "keyword_pick": "ai.deep-learning",
+      "router_seconds": 38.07,
+      "router": true,
+      "router_pick": "ai.deep-learning"
+    },
+    {
+      "objective": "size a resistor divider",
+      "expected": "ee.circuit-fundamentals",
+      "stratum": "easy",
+      "keyword": true,
+      "keyword_pick": "ee.circuit-fundamentals",
+      "router_seconds": 37.4,
+      "router": false,
+      "router_pick": "res.experiment-design"
+    },
+    {
+      "objective": "find import cycles in a package",
+      "expected": "se.architecture",
+      "stratum": "easy",
+      "keyword": true,
+      "keyword_pick": "se.architecture",
+      "router_seconds": 34.39,
+      "router": false,
+      "router_pick": "semi.packaging"
+    },
+    {
+      "objective": "evaluate a classifier with precision and recall",
+      "expected": "ai.classical-ml",
+      "stratum": "easy",
+      "keyword": true,
+      "keyword_pick": "ai.classical-ml",
+      "router_seconds": 37.43,
+      "router": false,
+      "router_pick": "ai.deep-learning"
+    },
+    {
+      "objective": "compute a modular inverse",
+      "expected": "cs.discrete-mathematics",
+      "stratum": "easy",
+      "keyword": true,
+      "keyword_pick": "cs.discrete-mathematics",
+      "router_seconds": 34.57,
+      "router": false,
+      "router_pick": "ai.math-foundations"
+    },
+    {
+      "objective": "check the units of a watt calculation",
+      "expected": "xd.applied-physics",
+      "stratum": "easy",
+      "keyword": true,
+      "keyword_pick": "xd.applied-physics",
+      "router_seconds": 32.49,
+      "router": false,
+      "router_pick": "res.statistics"
+    },
+    {
+      "objective": "train a deep learning model and check gradients",
+      "expected": "ai.deep-learning",
+      "stratum": "adversarial",
+      "keyword": false,
+      "keyword_pick": "ai.math-foundations",
+      "router_seconds": 35.13,
+      "router": true,
+      "router_pick": "ai.deep-learning"
+    },
+    {
+      "objective": "prove my RTL has no latches",
+      "expected": "semi.rtl-design",
+      "stratum": "adversarial",
+      "keyword": true,
+      "keyword_pick": "semi.rtl-design",
+      "router_seconds": 34.35,
+      "router": false,
+      "router_pick": "hw.computer-architecture"
+    },
+    {
+      "objective": "make sure a green test suite can actually fail",
+      "expected": "se.testing",
+      "stratum": "adversarial",
+      "keyword": true,
+      "keyword_pick": "se.testing",
+      "router_seconds": 37.0,
+      "router": false,
+      "router_pick": "res.statistics"
+    },
+    {
+      "objective": "reduce branching in a 12-branch function",
+      "expected": "se.design-patterns",
+      "stratum": "adversarial",
+      "keyword": true,
+      "keyword_pick": "se.design-patterns",
+      "router_seconds": 42.74,
+      "router": false,
+      "router_pick": "de.sql-querying"
+    },
+    {
+      "objective": "why does my loss go NaN after 2 epochs",
+      "expected": "ai.deep-learning",
+      "stratum": "adversarial",
+      "keyword": true,
+      "keyword_pick": "ai.deep-learning",
+      "router_seconds": 43.1,
+      "router": false,
+      "router_pick": "sys.networking"
+    },
+    {
+      "objective": "keep a growing codebase from turning into spaghetti",
+      "expected": "se.architecture",
+      "stratum": "adversarial",
+      "keyword": true,
+      "keyword_pick": "se.architecture",
+      "router_seconds": 34.03,
+      "router": true,
+      "router_pick": "se.architecture"
+    },
+    {
+      "objective": "ship a clinical ML model with monitoring",
+      "expected": "ai.mlops",
+      "stratum": "multi",
+      "keyword": false,
+      "keyword_pick": "ai.classical-ml",
+      "router_seconds": 40.36,
+      "router": true,
+      "router_pick": "ai.mlops"
+    },
+    {
+      "objective": "integrate a sensor and motor into a robot arm",
+      "expected": "rob.dynamics-control",
+      "stratum": "multi",
+      "keyword": false,
+      "keyword_pick": "rob.sensors-estimation",
+      "router_seconds": 43.3,
+      "router": false,
+      "router_pick": "xd.mechatronics"
+    },
+    {
+      "objective": "design a low-power PCB for a battery sensor",
+      "expected": "el.pcb-design",
+      "stratum": "multi",
+      "keyword": true,
+      "keyword_pick": "el.pcb-design",
+      "router_seconds": 36.16,
+      "router": true,
+      "router_pick": "el.pcb-design"
+    },
+    {
+      "objective": "set up CI to run tests on every push",
+      "expected": "se.delivery-devops",
+      "stratum": "multi",
+      "keyword": false,
+      "keyword_pick": "se.testing",
+      "router_seconds": 36.31,
+      "router": false,
+      "router_pick": "se.architecture"
+    },
+    {
+      "objective": "audit an ERC20 token for approval races",
+      "expected": "se.application-security",
+      "stratum": "multi",
+      "keyword": false,
+      "keyword_pick": "res.literature-review",
+      "router_seconds": 32.18,
+      "router": false,
+      "router_pick": "cs.concurrency"
+    },
+    {
+      "objective": "size a heatsink for a 65W CPU",
+      "expected": "hw.thermal-mechanical",
+      "stratum": "multi",
+      "keyword": false,
+      "keyword_pick": "hw.cpu-microarchitecture",
+      "router_seconds": 34.25,
+      "router": true,
+      "router_pick": "hw.thermal-mechanical"
+    }
+  ]
+}

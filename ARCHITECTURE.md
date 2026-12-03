@@ -104,8 +104,13 @@ A model outage degrades planning quality; it cannot break the OS.
 `benchmarks/objectives.json` holds 20 objectives in three strata: easy,
 adversarial (where the literal keyword is the wrong answer), and multi-domain.
 `scripts/eval_router.py` reports top-1 accuracy per stratum for both arms. The
-keyword baseline is recorded before the router is allowed to gate anything; a
-router that cannot beat it on the adversarial half does not ship.
+keyword baseline is recorded before the router is allowed to gate anything.
+
+**Outcome:** the 3B local model scored 35% versus 70% for keywords, regressing
+easy objectives from 100% to 25%. It does not ship. The only positive signal is
+multi-domain (17% → 50%), which motivates a hybrid that consults the model only
+when keyword confidence is low. That hypothesis must be tested on a development
+set; this 20-objective set is now the test set.
 
 ## Success criteria for v1
 
