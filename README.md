@@ -243,9 +243,22 @@ $ engos plan "identify a phase from an XRD pattern" --depth 3
 project 18: verified                 # 6/6 tasks
 ```
 
-Structure and measurement are now executable; phase equilibria and mechanical
-behaviour remain scaffolds, so `mech.materials-mechanics` still needs three more
-skills before it can verify.
+Structure and measurement are now executable.
+
+### Thermodynamics chain
+
+```
+$ engos plan "read a binary phase diagram with the lever rule" --depth 2
+1. xd.applied-physics    -> applied-physics
+2. chem.thermodynamics   -> thermodynamics
+3. mat.crystal-structure -> crystal-structure
+4. mat.phase-thermodynamics -> phase-equilibria
+project 19: verified                 # 4/4 tasks
+```
+
+`mech.materials-mechanics` now has every prerequisite except
+`mat.mechanical-behavior` — one skill away from a verified mechanical-materials
+project.
 
 ## Planning (no model in the loop)
 
@@ -263,7 +276,7 @@ is kept in `benchmarks/results/` and the 20 objectives remain a held-out test se
 
 ```
 $ engos coverage
-represented 146/146 (100.0%)  executable 44 (30.1%)  scaffolds 102  missing 0
+represented 146/146 (100.0%)  executable 46 (31.5%)  scaffolds 100  missing 0
 ```
 
 *Represented* means the taxonomy maps the subdomain and a scaffold exists.
