@@ -63,7 +63,7 @@ def resolve_tool(skill_dir: Path, tool: str) -> Path:
     return candidate
 
 
-def _env() -> dict:
+def clean_env() -> dict:
     keep = ("PATH", "HOME", "LANG", "LC_ALL", "TMPDIR", "TZ")
     env = {k: os.environ[k] for k in keep if k in os.environ}
     env.setdefault("HOME", tempfile.gettempdir())
@@ -82,7 +82,7 @@ def run(conn, skill: str, tool: str, args: list[str] | None = None,
     started = time.perf_counter()
     try:
         proc = subprocess.run(
-            command, cwd=skill_dir, env=_env(), capture_output=True,
+            command, cwd=skill_dir, env=clean_env(), capture_output=True,
             text=True, timeout=timeout,
         )
         exit_code, out, err = proc.returncode, proc.stdout, proc.stderr

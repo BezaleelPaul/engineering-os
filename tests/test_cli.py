@@ -61,3 +61,26 @@ def test_record_add_then_search(env, capsys):
     capsys.readouterr()
     assert cli.main(base(env) + ["record", "search", "--query", "overheats"]) == 0
     assert "Thermal" in capsys.readouterr().out
+
+
+def test_plan_command(env, capsys):
+    assert cli.main(base(env) + ["plan", "algorithm"]) == 0
+    out = capsys.readouterr().out
+    assert "GAP" in out and "verify" in out
+
+
+def test_project_lifecycle_commands(env, capsys):
+    assert cli.main(base(env) + ["start", "circuit divider", "--name", "cli-proj"]) == 0
+    capsys.readouterr()
+    assert cli.main(base(env) + ["status", "--project", "1"]) == 0
+    assert "circuit-analysis" in capsys.readouterr().out
+    assert cli.main(base(env) + ["work", "--project", "1", "--limit", "1"]) == 0
+    capsys.readouterr()
+    assert cli.main(base(env) + ["report", "--project", "1"]) == 0
+    assert "# Project 1" in capsys.readouterr().out
+    assert cli.main(base(env) + ["projects"]) == 0
+    assert "cli-proj" in capsys.readouterr().out
+
+
+def test_start_unknown_objective_fails(env):
+    assert cli.main(base(env) + ["start", "quantumchromodynamics", "--name", "x"]) == 1

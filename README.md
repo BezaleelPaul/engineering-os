@@ -5,7 +5,7 @@ skills, checks prerequisites, remembers verified findings, and runs skill tools
 under a sandbox — so specialists can be assembled per project instead of
 creating one agent per skill.
 
-**Status:** v1 substrate. See [ARCHITECTURE.md](ARCHITECTURE.md) for the
+**Status:** v0.2 — orchestrator included. See [ARCHITECTURE.md](ARCHITECTURE.md) for the
 decisions and the explicit non-goals.
 
 ## What works now
@@ -19,6 +19,8 @@ decisions and the explicit non-goals.
 | Coverage | `engos gaps --division 09` | what the organisation cannot yet do |
 | Teams | `engos team "reduce p95 ingest latency"` | roles + skills + missing prerequisites |
 | Capability runtime | `engos run circuit-analysis divider.py --vin 12 --r1 10k --r2 2.2k` | sandboxed, recorded |
+| Orchestrator | `engos start "..." --name p1` then `engos work` | plan → run acceptance → verify → remember |
+| Projects | `engos status`, `engos report` | resumable state, markdown report |
 | Memory | `engos record add ...` | evidence-tagged; `verified` requires evidence ≥ 4 |
 
 ## Install
@@ -51,6 +53,47 @@ exit=0 duration=41ms digest=9c1f...
 $ engos record add --title "1.6 mm FR-4" \
       --claim "50 ohm microstrip needs a 2.99 mm trace" \
       --evidence 5 --status verified --project board-a
+```
+
+## Orchestrator
+
+```sh
+$ engos plan "design a controlled impedance USB board"
+ 1. [verify] ee.circuit-fundamentals      Electrical Engineer -> circuit-analysis
+ 2. [GAP   ] el.digital-logic             Electronics Engineer
+ 3. [verify] el.pcb-design                Electronics Engineer -> pcb-impedance-design
+
+$ engos start "design a controlled impedance USB board" --name usb-board
+$ engos work --project 1 --limit 4
+ee.circuit-fundamentals          verified  exit=0 project active
+el.pcb-design                    blocked   exit=None prerequisites not verified: el.digital-logic
+
+project 1: partial
+```
+
+Three rules make this more than a task list:
+
+1. **A task is `verified` only when its acceptance command exits 0.** For a
+   covered subdomain that command is the skill's own test suite.
+2. **A blocked prerequisite blocks its dependants.** The project stays `partial`
+   and the gap is recorded as an evidence-2 hypothesis, not papered over.
+3. **Assumptions are visible.** A prerequisite that is out of plan but covered by
+   a skill is recorded as an assumption in the task result and the memory claim;
+   any assumption caps the project at `partial`, never `verified`.
+
+A real run that can proceed, and one that correctly cannot:
+
+```
+$ engos start "constrained random functional verification" --name rtl --depth 0
+$ engos work --project 2
+semi.verification   verified  exit=0 project partial
+# memory: Verified rtl-design-review (evidence 4)
+#   assumed prerequisites not verified here: semi.rtl-design, el.hardware-verification
+
+$ engos start "design a controlled impedance USB board" --name usb
+$ engos work --project 1
+ee.circuit-fundamentals  blocked  missing prerequisite skills: xd.applied-physics
+el.pcb-design            blocked  missing prerequisite skills: el.digital-logic
 ```
 
 ## Design rules

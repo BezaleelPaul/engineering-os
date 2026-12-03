@@ -1,6 +1,6 @@
 # Engineering OS — Architecture Decision Record (v1)
 
-**Status:** accepted · **Date:** 2026-12-03 · **Owner:** Bezaleel Paul
+**Status:** accepted · rev 0.2 · **Date:** 2026-12-03 · **Owner:** Bezaleel Paul
 
 ## Context
 
@@ -77,7 +77,7 @@ capabilities, not agents.
 | Capability runtime | **implemented** — sandboxed `tools/` execution with run log |
 | Specialist teams | **implemented (deterministic)** — objective → skills → roles; no LLM |
 | Intelligence | **interface only** — `ModelRouter` protocol, no provider binding |
-| Orchestrator | dependency order + team assembly; no autonomous loop yet |
+| Orchestrator | **implemented** — plan → execute → verify → remember, project state, resumable |
 | Research lab | out of scope for v1 |
 
 ## What we deliberately do not build yet
@@ -96,5 +96,39 @@ would produce a demo, not an operating system.
 2. `engos team "reduce p95 latency of the ingest pipeline"` returns roles with
    concrete skills and named prerequisite gaps.
 3. A memory record cannot be marked `verified` at evidence level ≤ 3.
+   An orchestrator task cannot be marked `verified` unless its acceptance
+   command exits 0; failures become `hypothesis` records, not successes.
 4. Running a non-`tools/` path is refused.
 5. Every claim in this document maps to code and a test.
+
+
+---
+
+## Addendum — orchestrator v0.2
+
+The loop is implemented in `engos/orchestrator.py`. Four rules define it:
+
+1. **Only verifiable work executes.** A task's acceptance command is the skill's
+   own test suite. No test suite → `blocked`, not "done".
+2. **In-plan prerequisites must verify.** A pending task whose prerequisite task
+   is not `verified` stays `blocked`.
+3. **Out-of-plan prerequisites are explicit assumptions.** If a prerequisite has
+   no task but is covered by a skill, the task may run and the assumption is
+   recorded in the result and the memory claim. Any assumption forces the
+   project to end `partial`, never `verified`.
+4. **Uncovered prerequisites block.** "No skill covers X" is a real answer; the
+   plan becomes a work order for authoring, not a fake success.
+
+Planning matches objectives with a deterministic title/id scorer (body matches
+count less). This is deliberately not semantic search: a mis-planned objective
+should fail visibly, not silently pick a plausible-sounding wrong division.
+
+Project states: `planned → active → verified | partial | failed`.
+
+- `verified`: every task verified, zero assumptions, zero blocked.
+- `partial`: terminal work plus any blocked task or assumption.
+- `failed`: any acceptance check failed.
+
+Today no project can reach `verified` for a hardware objective because
+`xd.applied-physics` and `el.digital-logic` have no skills. That is the correct
+output of a truthful gate, and the next authoring work.

@@ -7,7 +7,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import graph, memory, registry, runner, search, team
+from . import graph, memory, orchestrator, plan as planner, project, registry, runner, search, team
 from .config import Config
 from .db import connect
 
@@ -161,6 +161,128 @@ def cmd_record(args, cfg) -> int:
     return 0
 
 
+
+def _pid(conn, args):
+    if getattr(args, "project", None):
+        return args.project
+    proj = project.latest(conn)
+    if not proj:
+        print("no project yet: run `engos start \"<objective>\" --name <name>`", file=sys.stderr)
+        return None
+    return proj["id"]
+
+
+def cmd_plan(args, cfg) -> int:
+    taxonomy = registry.load_taxonomy(cfg.taxonomy)
+    conn = connect(cfg.db)
+    body = planner.build(conn, taxonomy, args.objective, args.max_tasks,
+                         depth=args.depth, matches=args.matches)
+    if args.json:
+        print(json.dumps(body, indent=2))
+        return 0 if body["tasks"] else 1
+    print(f"objective: {body['objective']}")
+    print(f"matched:   {', '.join(body['matched']) or 'none'}\n")
+    for i, task in enumerate(body["tasks"], 1):
+        mark = "verify" if task["action"] == "verify" else "GAP   "
+        skill = f" -> {task['skill']}" if task["skill"] else ""
+        print(f"{i:2d}. [{mark}] {task['subdomain']:32} {task['role']}{skill}")
+    print(f"\n{len(body['tasks'])} task(s); {sum(1 for t in body['tasks'] if t['action'] == 'author')} gap(s)")
+    return 0 if body["tasks"] else 1
+
+
+def cmd_start(args, cfg) -> int:
+    taxonomy = registry.load_taxonomy(cfg.taxonomy)
+    conn = connect(cfg.db)
+    try:
+        pid = orchestrator.Orchestrator(conn, taxonomy).start(
+            args.name, args.objective, args.max_tasks,
+            depth=args.depth, matches=args.matches)
+    except Exception as exc:  # no match, duplicate name, db error
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    print(f"project {pid} '{args.name}' created")
+    print(f"run `engos step` or `engos work --project {pid}`")
+    return 0
+
+
+def cmd_step(args, cfg) -> int:
+    taxonomy = registry.load_taxonomy(cfg.taxonomy)
+    conn = connect(cfg.db)
+    pid = _pid(conn, args)
+    if pid is None:
+        return 1
+    result = orchestrator.Orchestrator(conn, taxonomy).step(pid)
+    if args.json:
+        print(json.dumps(result.to_dict(), indent=2))
+    else:
+        print(f"{result.subdomain} [{result.status}] skill={result.skill} "
+              f"exit={result.exit_code} {result.reason or ''}".strip())
+    return 0 if result.status in {"verified", "blocked", "idle"} else 1
+
+
+def cmd_work(args, cfg) -> int:
+    taxonomy = registry.load_taxonomy(cfg.taxonomy)
+    conn = connect(cfg.db)
+    pid = _pid(conn, args)
+    if pid is None:
+        return 1
+    result = orchestrator.Orchestrator(conn, taxonomy).work(pid, args.limit)
+    if args.json:
+        print(json.dumps(result, indent=2))
+    else:
+        for step in result["steps"]:
+            print(f"{step['subdomain']:32} {step['status']:9} "
+                  f"exit={step['exit_code']} {step['reason'] or ''}")
+        print(f"\nproject {pid}: {result['status']}")
+    return 0 if result["status"] in {"verified", "partial"} else 1
+
+
+def cmd_status(args, cfg) -> int:
+    taxonomy = registry.load_taxonomy(cfg.taxonomy)
+    conn = connect(cfg.db)
+    pid = _pid(conn, args)
+    if pid is None:
+        return 1
+    body = orchestrator.Orchestrator(conn, taxonomy).report(pid)
+    if args.json:
+        print(json.dumps(body, indent=2))
+        return 0
+    print(f"project {body['id']} '{body['name']}' [{body['status']}]")
+    print(f"{body['objective']}\n")
+    counts = "  ".join(f"{k}={v}" for k, v in sorted(body["counts"].items()))
+    print(counts + "\n")
+    _print_table(body["tasks"], ["subdomain", "action", "role", "skill", "status", "reason"])
+    return 0
+
+
+def cmd_report(args, cfg) -> int:
+    taxonomy = registry.load_taxonomy(cfg.taxonomy)
+    conn = connect(cfg.db)
+    pid = _pid(conn, args)
+    if pid is None:
+        return 1
+    body = orchestrator.Orchestrator(conn, taxonomy).report(pid)
+    if args.json:
+        print(json.dumps(body, indent=2))
+        return 0
+    print(f"# Project {body['id']}: {body['name']}\n")
+    print(f"**Objective:** {body['objective']}  ")
+    print(f"**Status:** {body['status']}  ")
+    print(f"**Created:** {body['created_at']}\n")
+    print("| Task | Role | Skill | Status | Note |")
+    print("|---|---|---|---|---|")
+    for t in body["tasks"]:
+        print(f"| `{t['subdomain']}` | {t['role']} | {t['skill'] or '—'} | "
+              f"{t['status']} | {t['reason'] or ''} |")
+    return 0
+
+
+def cmd_projects(args, cfg) -> int:
+    conn = connect(cfg.db)
+    _print_table(project.list_projects(conn), ["id", "name", "status", "objective"])
+    return 0
+
+
 def cmd_stats(args, cfg) -> int:
     taxonomy = registry.load_taxonomy(cfg.taxonomy)
     conn = connect(cfg.db)
@@ -168,12 +290,14 @@ def cmd_stats(args, cfg) -> int:
     subs = conn.execute("SELECT count(*) c FROM subdomains").fetchone()["c"]
     records = conn.execute("SELECT count(*) c FROM records").fetchone()["c"]
     runs = conn.execute("SELECT count(*) c FROM runs").fetchone()["c"]
+    projects = conn.execute("SELECT count(*) c FROM projects").fetchone()["c"]
     covered = len(graph.coverage(conn))
     print(f"skills indexed     {skills}")
     print(f"subdomains         {subs}")
     print(f"subdomains covered {covered} ({round(100 * covered / subs, 1) if subs else 0}%)")
     print(f"memory records     {records}")
     print(f"tool runs          {runs}")
+    print(f"projects           {projects}")
     print()
     _print_table(graph.division_coverage(conn, taxonomy),
                  ["division", "title", "subdomains", "covered", "percent"])
@@ -246,6 +370,47 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--min-evidence", dest="min_evidence", type=int, default=1)
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_record)
+
+
+    p = sub.add_parser("plan", help="preview an execution plan")
+    p.add_argument("objective")
+    p.add_argument("-n", "--max-tasks", dest="max_tasks", type=int, default=16)
+    p.add_argument("--depth", type=int, default=1, help="prerequisite levels (0=target only)")
+    p.add_argument("--matches", type=int, default=1, help="number of matched subdomains")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_plan)
+
+    p = sub.add_parser("start", help="create a project from an objective")
+    p.add_argument("objective")
+    p.add_argument("--name", required=True)
+    p.add_argument("-n", "--max-tasks", dest="max_tasks", type=int, default=16)
+    p.add_argument("--depth", type=int, default=1, help="prerequisite levels (0=target only)")
+    p.add_argument("--matches", type=int, default=1, help="number of matched subdomains")
+    p.set_defaults(func=cmd_start)
+
+    p = sub.add_parser("step", help="execute the next task")
+    p.add_argument("--project", type=int)
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_step)
+
+    p = sub.add_parser("work", help="execute up to N tasks")
+    p.add_argument("--project", type=int)
+    p.add_argument("--limit", type=int, default=5)
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_work)
+
+    p = sub.add_parser("status", help="show project tasks")
+    p.add_argument("--project", type=int)
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_status)
+
+    p = sub.add_parser("report", help="markdown project report")
+    p.add_argument("--project", type=int)
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_report)
+
+    p = sub.add_parser("projects", help="list projects")
+    p.set_defaults(func=cmd_projects)
 
     p = sub.add_parser("stats", help="coverage summary")
     p.set_defaults(func=cmd_stats)

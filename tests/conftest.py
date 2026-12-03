@@ -87,7 +87,8 @@ description: {description}
 
 
 def make_skill(root: Path, division: str, name: str, refs: list[str],
-               level: int = 2, tools: dict[str, tuple[str, str]] | None = None) -> Path:
+               level: int = 2, tools: dict[str, tuple[str, str]] | None = None,
+               tests: str | None = None) -> Path:
     skill = root / division / name
     (skill / "tools").mkdir(parents=True, exist_ok=True)
     (skill / "SKILL.md").write_text(
@@ -110,6 +111,9 @@ def make_skill(root: Path, division: str, name: str, refs: list[str],
         validated_by: tools/validate_skill.py
         last_reviewed: 2026-12-03
         """), encoding="utf-8")
+    if tests is not None:
+        (skill / "tests").mkdir(exist_ok=True)
+        (skill / "tests" / "test_acceptance.py").write_text(tests, encoding="utf-8")
     for filename, (content, mode) in (tools or {}).items():
         path = skill / "tools" / filename
         path.write_text(content, encoding="utf-8")
@@ -136,3 +140,14 @@ def env(tmp_path):
     registry.index(conn, [catalog], taxonomy_path)
     return {"tmp": tmp_path, "db": db, "catalog": catalog,
             "taxonomy_path": taxonomy_path, "taxonomy": TAXONOMY, "conn": conn}
+
+
+@pytest.fixture
+def skill_factory():
+    """Create additional skills inside a test catalog, then re-index."""
+    def make(env, division, name, refs, level=2, tools=None, tests=None):
+        make_skill(env["catalog"], division, name, refs, level=level,
+                   tools=tools, tests=tests)
+        registry.index(env["conn"], [env["catalog"]], env["taxonomy_path"])
+        return env["catalog"] / division / name
+    return make

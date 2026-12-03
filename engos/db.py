@@ -56,6 +56,41 @@ CREATE TABLE IF NOT EXISTS runs (
     output        TEXT
 );
 
+
+CREATE TABLE IF NOT EXISTS projects (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    name       TEXT NOT NULL UNIQUE,
+    objective  TEXT NOT NULL,
+    status     TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    plan_json  TEXT
+);
+
+CREATE TABLE IF NOT EXISTS tasks (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    project_id INTEGER NOT NULL,
+    subdomain  TEXT NOT NULL,
+    title      TEXT,
+    action     TEXT NOT NULL,
+    role       TEXT,
+    skill      TEXT,
+    status     TEXT NOT NULL,
+    reason     TEXT,
+    result_json TEXT,
+    updated_at TEXT,
+    UNIQUE(project_id, subdomain)
+);
+
+CREATE TABLE IF NOT EXISTS events (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    project_id    INTEGER NOT NULL,
+    task_subdomain TEXT,
+    created_at    TEXT NOT NULL,
+    kind          TEXT NOT NULL,
+    payload       TEXT
+);
+
 CREATE VIRTUAL TABLE IF NOT EXISTS search USING fts5(
     kind, ref, title, body, tokenize='porter'
 );
