@@ -171,6 +171,23 @@ project 8: verified                  # 5/5 tasks, 0 assumptions
 
 Four domains: hardware, software, AI, systems.
 
+### Fifth chain (security)
+
+```
+$ engos plan "audit the application for authorization gaps and leaked secrets" --depth 3
+1. [verify] cs.discrete-mathematics  -> discrete-mathematics
+2. [verify] cs.data-structures       -> algorithm-selection
+3. [verify] cs.algorithms            -> algorithm-selection
+4. [verify] cs.complexity-theory     -> algorithm-selection
+5. [verify] cs.cryptography          -> cryptography
+6. [verify] se.architecture          -> software-architecture
+7. [verify] se.api-design            -> api-contract-design
+8. [verify] se.application-security  -> application-security
+
+$ engos work --limit 10
+project 9: verified                  # 8/8 tasks, 0 assumptions
+```
+
 ## Planning (no model in the loop)
 
 Planning is deterministic: title/id scoring over the taxonomy, with skill text as
