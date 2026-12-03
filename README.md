@@ -508,6 +508,18 @@ project 68: verified   # cgroup limits, 7/7
 **Systems is 8/8**, the thirteenth complete division. The chain held: kernel first,
 then drivers and virtualisation in parallel, then containers.
 
+### Industrial opens
+
+```
+project 69: verified   # assignment, 6/6
+project 70: verified   # takt and balance, 1/1
+project 71: verified   # task schedulability, 9/9
+project 72: verified   # lifting index, 5/5
+```
+
+Industrial is **5/8**. Production planning, supply chain and simulation all depend
+on operations research and are ready now.
+
 ## Planning (no model in the loop)
 
 Planning is deterministic: title/id scoring over the taxonomy, with skill text as
@@ -524,7 +536,7 @@ is kept in `benchmarks/results/` and the 20 objectives remain a held-out test se
 
 ```
 $ engos coverage
-represented 146/146 (100.0%)  executable 102 (69.9%)  scaffolds 44  missing 0
+represented 146/146 (100.0%)  executable 106 (72.6%)  scaffolds 40  missing 0
 ```
 
 *Represented* means the taxonomy maps the subdomain and a scaffold exists.
