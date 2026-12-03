@@ -206,6 +206,16 @@ With these, every `se.*` subdomain is covered by an authored skill: architecture
 design, testing, version control, API design, application security, delivery and
 debugging. The software division is end to end.
 
+### Depth matters
+
+The same objective at two depths:
+
+- `--depth 2` verified all three tasks but ended `partial`: `xd.applied-physics`
+  was outside the plan and only assumed.
+- `--depth 3` included it, verified 4/4, and ended `verified`.
+
+That is the assumption rule working, not a flake.
+
 ## Planning (no model in the loop)
 
 Planning is deterministic: title/id scoring over the taxonomy, with skill text as
@@ -222,7 +232,7 @@ is kept in `benchmarks/results/` and the 20 objectives remain a held-out test se
 
 ```
 $ engos coverage
-represented 146/146 (100.0%)  executable 37 (25.3%)  scaffolds 109  missing 0
+represented 146/146 (100.0%)  executable 39 (26.7%)  scaffolds 107  missing 0
 ```
 
 *Represented* means the taxonomy maps the subdomain and a scaffold exists.
