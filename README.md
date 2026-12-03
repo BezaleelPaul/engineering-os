@@ -222,7 +222,7 @@ is kept in `benchmarks/results/` and the 20 objectives remain a held-out test se
 
 ```
 $ engos coverage
-represented 146/146 (100.0%)  executable 35 (24.0%)  scaffolds 111  missing 0
+represented 146/146 (100.0%)  executable 37 (25.3%)  scaffolds 109  missing 0
 ```
 
 *Represented* means the taxonomy maps the subdomain and a scaffold exists.
