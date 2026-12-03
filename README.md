@@ -256,9 +256,23 @@ $ engos plan "read a binary phase diagram with the lever rule" --depth 2
 project 19: verified                 # 4/4 tasks
 ```
 
-`mech.materials-mechanics` now has every prerequisite except
-`mat.mechanical-behavior` — one skill away from a verified mechanical-materials
-project.
+### Materials-mechanics chain
+
+```
+$ engos plan "calculate stress in a shaft under combined loading" --depth 3
+1. xd.applied-physics       -> applied-physics
+2. chem.thermodynamics      -> thermodynamics
+3. mat.crystal-structure    -> crystal-structure
+4. mat.phase-thermodynamics -> phase-equilibria
+5. mat.mechanical-behavior  -> mechanical-behavior
+6. mech.statics-dynamics    -> statics-dynamics
+7. mech.materials-mechanics -> materials-mechanics
+project 20: verified                 # 7/7, zero assumptions
+```
+
+The chain needed two skills, not one: `mat.mechanical-behavior` unlocked the
+prerequisites, but the target itself still required `mech.materials-mechanics`.
+The graph said so before any work started.
 
 ## Planning (no model in the loop)
 
@@ -276,7 +290,7 @@ is kept in `benchmarks/results/` and the 20 objectives remain a held-out test se
 
 ```
 $ engos coverage
-represented 146/146 (100.0%)  executable 46 (31.5%)  scaffolds 100  missing 0
+represented 146/146 (100.0%)  executable 48 (32.9%)  scaffolds 98  missing 0
 ```
 
 *Represented* means the taxonomy maps the subdomain and a scaffold exists.
