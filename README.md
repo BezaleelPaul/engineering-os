@@ -378,9 +378,10 @@ $ engos plan "budget the control loop latency for a mechatronic device" --depth 
 project 31: verified                 # 14/14
 ```
 
-Seventeen complete divisions: computer science, software, AI, data, systems,
+Eighteen complete divisions: computer science, software, AI, data, systems,
 hardware, electrical, electronics, semiconductor, mechanical, materials,
-chemical, robotics, industrial, cross-disciplinary, research and tools.
+chemical, robotics, industrial, aerospace, cross-disciplinary, research and
+tools.
 
 ### Robotics: estimation, SLAM, planning
 
@@ -596,6 +597,19 @@ project 100: verified   # thrust and TSFC, 6/6
 
 Aerospace is **4/8**. Flight dynamics, space systems and certification are ready;
 GNC follows flight dynamics, so the last four form one chain.
+
+And closes:
+
+```
+project 101: verified   # climb and turn, 15/15
+project 102: verified   # PN guidance, 19/19
+project 103: verified   # delta-v budget, 13/13
+project 104: verified   # certification evidence, 13/13
+```
+
+**Aerospace is 8/8**, the eighteenth complete division. GNC drew on the robotics
+estimation work from another division — the deepest cross-division prerequisite
+chain in the taxonomy, nineteen tasks.
 
 ## Planning (no model in the loop)
 
