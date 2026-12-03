@@ -188,6 +188,24 @@ $ engos work --limit 10
 project 9: verified                  # 8/8 tasks, 0 assumptions
 ```
 
+### Sixth and seventh chains (delivery, debugging)
+
+```
+$ engos plan "make the CI pipeline deploy safely" --depth 5
+  ... se.version-control -> git-history-safety
+  ... se.delivery-devops -> delivery-devops
+project 10: verified                 # 8/8 tasks
+
+$ engos plan "find the root cause of an intermittent bug" --depth 5
+  ... se.testing -> testing
+  ... se.debugging -> debugging
+project 11: verified                 # 7/7 tasks
+```
+
+With these, every `se.*` subdomain is covered by an authored skill: architecture,
+design, testing, version control, API design, application security, delivery and
+debugging. The software division is end to end.
+
 ## Planning (no model in the loop)
 
 Planning is deterministic: title/id scoring over the taxonomy, with skill text as
