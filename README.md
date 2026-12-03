@@ -320,8 +320,22 @@ $ engos plan "plan safe work on a 230V supply" --depth 5
 project 24: verified                 # 7/7
 ```
 
-Division 19 is now **complete (6/6)**; electrical is 6/7 with only
-`ee.electric-machines` left.
+Division 19 is **complete (6/6)**.
+
+### Electrical complete
+
+```
+$ engos plan "size a motor and gearbox for a robot joint" --depth 3
+1. xd.applied-physics      -> applied-physics
+2. ee.circuit-fundamentals -> circuit-analysis
+3. ee.analog-electronics   -> analog-electronics
+4. ee.magnetics            -> magnetics
+5. ee.power-electronics    -> power-electronics
+6. ee.electric-machines    -> electric-machines
+project 25: verified                 # 6/6
+```
+
+**Electrical is 7/7 — the second complete division** after engineering tools.
 
 ## Planning (no model in the loop)
 
@@ -339,7 +353,7 @@ is kept in `benchmarks/results/` and the 20 objectives remain a held-out test se
 
 ```
 $ engos coverage
-represented 146/146 (100.0%)  executable 54 (37.0%)  scaffolds 92  missing 0
+represented 146/146 (100.0%)  executable 55 (37.7%)  scaffolds 91  missing 0
 ```
 
 *Represented* means the taxonomy maps the subdomain and a scaffold exists.
