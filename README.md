@@ -378,8 +378,8 @@ $ engos plan "budget the control loop latency for a mechatronic device" --depth 
 project 31: verified                 # 14/14
 ```
 
-Eight complete divisions: computer science, software, AI, electrical, robotics,
-cross-disciplinary, research and tools.
+Nine complete divisions: computer science, software, AI, electrical, electronics,
+robotics, cross-disciplinary, research and tools.
 
 ### Robotics: estimation, SLAM, planning
 
@@ -422,6 +422,18 @@ project 42: verified   # agent trajectory, 10/10
 deep-learning foundations were already verified — the same leverage that closed
 robotics.
 
+### Electronics: firmware, timing, compliance
+
+```
+project 43: verified   # fixed point, 7/7
+project 44: verified   # FPGA timing, 4/4
+project 45: verified   # EMC margin, 7/7
+```
+
+**Electronics is 8/8**, the ninth complete division. It only needed three skills
+because `pcb-impedance-design` and `rtl-design-review` already covered two
+subdomains each.
+
 ## Planning (no model in the loop)
 
 Planning is deterministic: title/id scoring over the taxonomy, with skill text as
@@ -438,7 +450,7 @@ is kept in `benchmarks/results/` and the 20 objectives remain a held-out test se
 
 ```
 $ engos coverage
-represented 146/146 (100.0%)  executable 77 (52.7%)  scaffolds 69  missing 0
+represented 146/146 (100.0%)  executable 80 (54.8%)  scaffolds 66  missing 0
 ```
 
 *Represented* means the taxonomy maps the subdomain and a scaffold exists.
