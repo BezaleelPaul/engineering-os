@@ -378,9 +378,9 @@ $ engos plan "budget the control loop latency for a mechatronic device" --depth 
 project 31: verified                 # 14/14
 ```
 
-Sixteen complete divisions: computer science, software, AI, data, systems,
+Seventeen complete divisions: computer science, software, AI, data, systems,
 hardware, electrical, electronics, semiconductor, mechanical, materials,
-robotics, industrial, cross-disciplinary, research and tools.
+chemical, robotics, industrial, cross-disciplinary, research and tools.
 
 ### Robotics: estimation, SLAM, planning
 
@@ -572,6 +572,18 @@ project 93: verified   # LOPA and SIL, 9/9
 
 Chemical is **5/8**. Reaction engineering and separations are ready; scale-up follows
 from both.
+
+And closes:
+
+```
+project 94: verified   # reactor sizing, 5/5
+project 95: verified   # distillation stages, 7/7
+project 96: verified   # impeller scale-up, 10/10
+```
+
+**Chemical is 8/8**, the seventeenth complete division. The recycle constraint from
+the first batch carried through: `X + r ≤ 1` is the same arithmetic in the reactor
+sizing and the flowsheet balance.
 
 ## Planning (no model in the loop)
 
