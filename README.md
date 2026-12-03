@@ -378,9 +378,9 @@ $ engos plan "budget the control loop latency for a mechatronic device" --depth 
 project 31: verified                 # 14/14
 ```
 
-Fifteen complete divisions: computer science, software, AI, data, systems,
-hardware, electrical, electronics, mechanical, materials, robotics,
-industrial, cross-disciplinary, research and tools.
+Sixteen complete divisions: computer science, software, AI, data, systems,
+hardware, electrical, electronics, semiconductor, mechanical, materials,
+robotics, industrial, cross-disciplinary, research and tools.
 
 ### Robotics: estimation, SLAM, planning
 
@@ -545,6 +545,21 @@ project 83: verified   # DPPM, 18/18
 had a `motherboard-design` skill, so the installer refused ours; it was renamed
 `motherboard-integration` rather than overwriting. The taxonomy id is still
 `hw.motherboard-design`.
+
+### Semiconductor opens and closes
+
+```
+project 84: verified   # MOS bias, 4/4
+project 85: verified   # lithography, 5/5
+project 86: verified   # placement wire delay, 9/9
+project 87: verified   # scan test, 13/13
+project 88: verified   # solder fatigue, 10/10
+project 89: verified   # yield model, 9/9
+```
+
+**Semiconductor is 8/8**, the sixteenth complete division. `rtl-design-review`
+already covered two of its subdomains, so six skills closed it — and only after
+`hw.thermal-mechanical` unblocked packaging.
 
 ## Planning (no model in the loop)
 
