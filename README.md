@@ -378,8 +378,8 @@ $ engos plan "budget the control loop latency for a mechatronic device" --depth 
 project 31: verified                 # 14/14
 ```
 
-Six complete divisions: computer science, software, electrical, cross-disciplinary,
-research and tools.
+Seven complete divisions: computer science, software, electrical, robotics,
+cross-disciplinary, research and tools.
 
 ### Robotics: estimation, SLAM, planning
 
@@ -398,9 +398,16 @@ project 35: verified   # QoS diagnosis, 5/5
 project 36: verified   # required PL, 13/13
 ```
 
-Robotics is now **7/9**. The two remaining subdomains each need one foundation:
-`rob.actuators` needs `mech.machine-design`, `rob.robot-learning` needs
-`ai.reinforcement-learning` — both open another division.
+The last two gaps needed one foundation each, and both foundations were worth
+writing on their own terms:
+
+```
+project 37: verified   # bearing + motor selection, 14/14
+project 38: verified   # policy evaluation, 16/16
+```
+
+**Robotics is 9/9**, the seventh complete division. `mech.machine-design` and
+`ai.reinforcement-learning` also open mechanical and AI, now 4/8 each.
 
 ## Planning (no model in the loop)
 
@@ -418,7 +425,7 @@ is kept in `benchmarks/results/` and the 20 objectives remain a held-out test se
 
 ```
 $ engos coverage
-represented 146/146 (100.0%)  executable 69 (47.3%)  scaffolds 77  missing 0
+represented 146/146 (100.0%)  executable 73 (50.0%)  scaffolds 73  missing 0
 ```
 
 *Represented* means the taxonomy maps the subdomain and a scaffold exists.
