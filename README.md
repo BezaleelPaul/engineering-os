@@ -349,6 +349,17 @@ project 26: verified                 # 2/2
 **Computer science is 7/7**, the fourth complete division after software,
 electrical and tools.
 
+### Research methodology complete
+
+```
+$ engos plan "draft a paper with a defensible claim" --depth 2
+1. res.literature-review   -> engineering-attribution
+2. res.scientific-writing  -> scientific-writing
+project 27: verified                 # 2/2
+```
+
+**Division 18 is 6/6**, the fifth complete division.
+
 ## Planning (no model in the loop)
 
 Planning is deterministic: title/id scoring over the taxonomy, with skill text as
@@ -365,7 +376,7 @@ is kept in `benchmarks/results/` and the 20 objectives remain a held-out test se
 
 ```
 $ engos coverage
-represented 146/146 (100.0%)  executable 56 (38.4%)  scaffolds 90  missing 0
+represented 146/146 (100.0%)  executable 57 (39.0%)  scaffolds 89  missing 0
 ```
 
 *Represented* means the taxonomy maps the subdomain and a scaffold exists.
