@@ -464,6 +464,19 @@ the objective was reworded to "steel alloy ... carbon equivalent" before the cou
 was accepted. Rewording is not fixing the matcher; the mismatch is recorded here
 rather than hidden.
 
+### Data engineering opens
+
+```
+project 55: verified   # normalisation, 3/3
+project 56: verified   # join cost, 4/4
+project 57: verified   # storage engine, 6/6
+project 58: verified   # DAG pipeline, 5/5
+```
+
+Data is **4/8**. The remaining four — analytics modelling, streaming, distributed
+data and governance — depend on these and on networking, statistics and
+application security, all already verified.
+
 ## Planning (no model in the loop)
 
 Planning is deterministic: title/id scoring over the taxonomy, with skill text as
@@ -480,7 +493,7 @@ is kept in `benchmarks/results/` and the 20 objectives remain a held-out test se
 
 ```
 $ engos coverage
-represented 146/146 (100.0%)  executable 88 (60.3%)  scaffolds 58  missing 0
+represented 146/146 (100.0%)  executable 92 (63.0%)  scaffolds 54  missing 0
 ```
 
 *Represented* means the taxonomy maps the subdomain and a scaffold exists.
