@@ -155,6 +155,22 @@ project 7: verified                  # 3/3 tasks
 
 Three domains now verify with the same substrate: hardware, software, AI.
 
+### Fourth chain (systems)
+
+```
+$ engos plan "diagnose packet loss and MTU problems on the network" --depth 4
+1. [verify] cs.discrete-mathematics  -> discrete-mathematics
+2. [verify] cs.data-structures       -> algorithm-selection
+3. [verify] cs.concurrency           -> concurrency
+4. [verify] sys.linux-administration -> linux-administration
+5. [verify] sys.networking           -> networking
+
+$ engos work
+project 8: verified                  # 5/5 tasks, 0 assumptions
+```
+
+Four domains: hardware, software, AI, systems.
+
 ## Planning (no model in the loop)
 
 Planning is deterministic: title/id scoring over the taxonomy, with skill text as
