@@ -378,8 +378,8 @@ $ engos plan "budget the control loop latency for a mechatronic device" --depth 
 project 31: verified                 # 14/14
 ```
 
-Nine complete divisions: computer science, software, AI, electrical, electronics,
-robotics, cross-disciplinary, research and tools.
+Ten complete divisions: computer science, software, AI, electrical, electronics,
+mechanical, robotics, cross-disciplinary, research and tools.
 
 ### Robotics: estimation, SLAM, planning
 
@@ -434,6 +434,21 @@ project 45: verified   # EMC margin, 7/7
 because `pcb-impedance-design` and `rtl-design-review` already covered two
 subdomains each.
 
+### Mechanical: thermal, fluids, FEA, manufacturing
+
+```
+project 46: verified   # heat exchanger, 2/2
+project 47: verified   # pump and pipe, 4/4
+project 48: verified   # FEA verification, 8/8
+project 50: verified   # process + stack-up, 9/9
+```
+
+**Mechanical is 8/8**, the tenth complete division. Project 49 exposed a planner
+ambiguity rather than a gap: "stack tolerances to check an assembly fits" matched
+`machine-design` (fits and tolerances) instead of `manufacturing`. It verified a
+real skill, just not the intended one, so the manufacturing chain was re-run under
+a clearer objective and project 50 is the one that counts.
+
 ## Planning (no model in the loop)
 
 Planning is deterministic: title/id scoring over the taxonomy, with skill text as
@@ -450,7 +465,7 @@ is kept in `benchmarks/results/` and the 20 objectives remain a held-out test se
 
 ```
 $ engos coverage
-represented 146/146 (100.0%)  executable 80 (54.8%)  scaffolds 66  missing 0
+represented 146/146 (100.0%)  executable 84 (57.5%)  scaffolds 62  missing 0
 ```
 
 *Represented* means the taxonomy maps the subdomain and a scaffold exists.
