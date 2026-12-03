@@ -216,6 +216,20 @@ The same objective at two depths:
 
 That is the assumption rule working, not a flake.
 
+### Mechanical opening
+
+```
+$ engos plan "validate a CAD mesh before simulation" --depth 3
+1. xd.applied-physics       -> applied-physics
+2. mech.statics-dynamics    -> statics-dynamics
+3. mech.cad                 -> mechanical-cad
+4. tool.cad-cae             -> cad-tools
+project 17: verified                 # 4/4 tasks
+```
+
+Mechanical engineering is no longer a blank division. Division 19 is now 5 of 6;
+only `tool.lab-safety` remains, blocked by `ee.electrical-safety`.
+
 ## Planning (no model in the loop)
 
 Planning is deterministic: title/id scoring over the taxonomy, with skill text as
@@ -232,7 +246,7 @@ is kept in `benchmarks/results/` and the 20 objectives remain a held-out test se
 
 ```
 $ engos coverage
-represented 146/146 (100.0%)  executable 39 (26.7%)  scaffolds 107  missing 0
+represented 146/146 (100.0%)  executable 42 (28.8%)  scaffolds 104  missing 0
 ```
 
 *Represented* means the taxonomy maps the subdomain and a scaffold exists.
