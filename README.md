@@ -378,9 +378,9 @@ $ engos plan "budget the control loop latency for a mechatronic device" --depth 
 project 31: verified                 # 14/14
 ```
 
-Twelve complete divisions: computer science, software, AI, data, electrical,
-electronics, mechanical, materials, robotics, cross-disciplinary, research and
-tools.
+Thirteen complete divisions: computer science, software, AI, data, systems,
+electrical, electronics, mechanical, materials, robotics, cross-disciplinary,
+research and tools.
 
 ### Robotics: estimation, SLAM, planning
 
@@ -497,9 +497,16 @@ project 64: verified   # expression compiler, 4/4
 project 65: verified   # scaling model, 6/6
 ```
 
-Systems is **5/8**. Kernel development unlocks device drivers and virtualisation;
-containers then follow from virtualisation, so the remaining three can close in
-one chain.
+And closes:
+
+```
+project 66: verified   # VM exit overhead, 6/6
+project 67: verified   # register bitfield, 10/10
+project 68: verified   # cgroup limits, 7/7
+```
+
+**Systems is 8/8**, the thirteenth complete division. The chain held: kernel first,
+then drivers and virtualisation in parallel, then containers.
 
 ## Planning (no model in the loop)
 
@@ -517,7 +524,7 @@ is kept in `benchmarks/results/` and the 20 objectives remain a held-out test se
 
 ```
 $ engos coverage
-represented 146/146 (100.0%)  executable 99 (67.8%)  scaffolds 47  missing 0
+represented 146/146 (100.0%)  executable 102 (69.9%)  scaffolds 44  missing 0
 ```
 
 *Represented* means the taxonomy maps the subdomain and a scaffold exists.
