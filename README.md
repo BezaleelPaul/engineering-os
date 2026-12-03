@@ -489,6 +489,18 @@ more — "strong consistency" matched ceramic alloys, "data contract" matched
 `schema compatibility freshness and volume`). Three divisions have now exposed the
 same weakness: keyword scoring over shared English words.
 
+### Systems opens
+
+```
+project 63: verified   # kernel unwind, 5/5
+project 64: verified   # expression compiler, 4/4
+project 65: verified   # scaling model, 6/6
+```
+
+Systems is **5/8**. Kernel development unlocks device drivers and virtualisation;
+containers then follow from virtualisation, so the remaining three can close in
+one chain.
+
 ## Planning (no model in the loop)
 
 Planning is deterministic: title/id scoring over the taxonomy, with skill text as
@@ -505,7 +517,7 @@ is kept in `benchmarks/results/` and the 20 objectives remain a held-out test se
 
 ```
 $ engos coverage
-represented 146/146 (100.0%)  executable 96 (65.8%)  scaffolds 50  missing 0
+represented 146/146 (100.0%)  executable 99 (67.8%)  scaffolds 47  missing 0
 ```
 
 *Represented* means the taxonomy maps the subdomain and a scaffold exists.
