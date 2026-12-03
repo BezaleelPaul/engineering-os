@@ -7,7 +7,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import graph, memory, orchestrator, plan as planner, project, registry, runner, search, team
+from . import coverage, graph, memory, orchestrator, plan as planner, project, registry, runner, search, team
 from .config import Config
 from .db import connect
 
@@ -277,6 +277,27 @@ def cmd_report(args, cfg) -> int:
     return 0
 
 
+def cmd_coverage(args, cfg) -> int:
+    taxonomy = registry.load_taxonomy(cfg.taxonomy)
+    conn = connect(cfg.db)
+    data = coverage.report(conn, taxonomy, cfg.scaffolds)
+    if args.json:
+        print(json.dumps(data, indent=2))
+        return 0
+    _print_table(data["rows"], ["division", "title", "subdomains", "authored",
+                                "scaffolded", "missing", "executable_percent",
+                                "represented_percent"])
+    t = data["totals"]
+    print(f"\nrepresented {t['authored'] + t['scaffolded']}/{t['subdomains']} "
+          f"({data['represented_percent']}%)  executable {t['authored']} "
+          f"({data['executable_percent']}%)  scaffolds {t['scaffolded']}  "
+          f"missing {t['missing']}")
+    if data["conflicts"]:
+        print("conflicts (scaffold and skill for the same subdomain): "
+              + ", ".join(data["conflicts"]))
+    return 0 if t["missing"] == 0 and not data["conflicts"] else 1
+
+
 def cmd_projects(args, cfg) -> int:
     conn = connect(cfg.db)
     _print_table(project.list_projects(conn), ["id", "name", "status", "objective"])
@@ -408,6 +429,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--project", type=int)
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_report)
+
+    p = sub.add_parser("coverage", help="represented vs executable coverage")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_coverage)
 
     p = sub.add_parser("projects", help="list projects")
     p.set_defaults(func=cmd_projects)

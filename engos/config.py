@@ -23,6 +23,9 @@ class Config:
     taxonomy: Path = field(default_factory=lambda: _expand(os.environ.get(
         "ENGOS_TAXONOMY",
         "~/.gemini/repos/engineering-skills/taxonomy/engineering-taxonomy.json")))
+    scaffolds: Path = field(default_factory=lambda: _expand(os.environ.get(
+        "ENGOS_SCAFFOLDS",
+        "~/.gemini/repos/engineering-skills/scaffolds")))
 
     def ensure(self) -> "Config":
         self.db.parent.mkdir(parents=True, exist_ok=True)

@@ -72,7 +72,7 @@ capabilities, not agents.
 
 | Layer | v1 status |
 |---|---|
-| Knowledge | **implemented** — index skills + taxonomy, FTS5 search |
+| Knowledge | **implemented** — index skills + taxonomy, FTS5 search; scaffolds represent the unbuilt rest |
 | Competency graph | **implemented** — prereq order, readiness, coverage/gap |
 | Memory | **implemented** — evidence-tagged records, retrieval, guard on `verified` |
 | Capability runtime | **implemented** — sandboxed `tools/` execution with run log |

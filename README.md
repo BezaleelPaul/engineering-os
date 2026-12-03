@@ -218,6 +218,17 @@ It did improve multi-domain objectives (17% to 50%), which is recorded as the on
 open hypothesis. The router code was removed rather than left dormant; the data
 is kept in `benchmarks/results/` and the 20 objectives remain a held-out test set.
 
+## Coverage is two numbers
+
+```
+$ engos coverage
+represented 146/146 (100.0%)  executable 35 (24.0%)  scaffolds 111  missing 0
+```
+
+*Represented* means the taxonomy maps the subdomain and a scaffold exists.
+*Executable* means a validated skill can actually do the work. The orchestrator
+only plans executable subdomains; scaffolds are a work order, never a claim.
+
 ## Design rules
 
 1. Skills are capabilities; specialists are roles. A role loads skills; it is not
