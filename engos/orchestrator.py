@@ -37,17 +37,16 @@ class StepResult:
 
 
 class Orchestrator:
-    def __init__(self, conn, taxonomy: dict, verify_timeout: int = 180, router=None):
+    def __init__(self, conn, taxonomy: dict, verify_timeout: int = 180):
         self.conn = conn
         self.taxonomy = taxonomy
         self.verify_timeout = verify_timeout
-        self.router = router
 
     # ---------------------------------------------------------------- planning
     def plan(self, objective: str, max_tasks: int = 16, depth: int = 1,
              matches: int = 1) -> dict:
         return planner.build(self.conn, self.taxonomy, objective, max_tasks,
-                             depth=depth, matches=matches, router=self.router)
+                             depth=depth, matches=matches)
 
     def start(self, name: str, objective: str, max_tasks: int = 16,
               depth: int = 1, matches: int = 1) -> int:

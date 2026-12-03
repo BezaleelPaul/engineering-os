@@ -7,7 +7,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import graph, intelligence, memory, orchestrator, plan as planner, project, registry, runner, search, team
+from . import graph, memory, orchestrator, plan as planner, project, registry, runner, search, team
 from .config import Config
 from .db import connect
 
@@ -176,14 +176,12 @@ def cmd_plan(args, cfg) -> int:
     taxonomy = registry.load_taxonomy(cfg.taxonomy)
     conn = connect(cfg.db)
     body = planner.build(conn, taxonomy, args.objective, args.max_tasks,
-                         depth=args.depth, matches=args.matches,
-                         router=getattr(cfg, "router", None))
+                         depth=args.depth, matches=args.matches)
     if args.json:
         print(json.dumps(body, indent=2))
         return 0 if body["tasks"] else 1
     print(f"objective: {body['objective']}")
-    print(f"matched:   {', '.join(body['matched']) or 'none'}"
-          f"  (via {body.get('matched_by', 'keyword')})\n")
+    print(f"matched:   {', '.join(body['matched']) or 'none'}\n")
     for i, task in enumerate(body["tasks"], 1):
         mark = "verify" if task["action"] == "verify" else "GAP   "
         skill = f" -> {task['skill']}" if task["skill"] else ""
@@ -196,8 +194,7 @@ def cmd_start(args, cfg) -> int:
     taxonomy = registry.load_taxonomy(cfg.taxonomy)
     conn = connect(cfg.db)
     try:
-        pid = orchestrator.Orchestrator(
-            conn, taxonomy, router=getattr(cfg, "router", None)).start(
+        pid = orchestrator.Orchestrator(conn, taxonomy).start(
             args.name, args.objective, args.max_tasks,
             depth=args.depth, matches=args.matches)
     except Exception as exc:  # no match, duplicate name, db error
@@ -314,9 +311,6 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--catalog", action="append",
                         help="catalog root (repeatable); default ~/.gemini/config/skills")
     parser.add_argument("--taxonomy", help="taxonomy JSON path")
-    parser.add_argument("--router", choices=["none", "ollama"], default="none",
-                        help="planning router; 'none' keeps the keyword matcher")
-    parser.add_argument("--model", help="Ollama model name (default: first installed)")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p = sub.add_parser("index", help="index skills and taxonomy")
@@ -383,9 +377,6 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("-n", "--max-tasks", dest="max_tasks", type=int, default=16)
     p.add_argument("--depth", type=int, default=1, help="prerequisite levels (0=target only)")
     p.add_argument("--matches", type=int, default=1, help="number of matched subdomains")
-    p.add_argument("--router", dest="router_sub", choices=["none", "ollama"],
-                   default=None, help="override the global --router")
-    p.add_argument("--model", dest="model_sub", default=None)
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_plan)
 
@@ -395,9 +386,6 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("-n", "--max-tasks", dest="max_tasks", type=int, default=16)
     p.add_argument("--depth", type=int, default=1, help="prerequisite levels (0=target only)")
     p.add_argument("--matches", type=int, default=1, help="number of matched subdomains")
-    p.add_argument("--router", dest="router_sub", choices=["none", "ollama"],
-                   default=None, help="override the global --router")
-    p.add_argument("--model", dest="model_sub", default=None)
     p.set_defaults(func=cmd_start)
 
     p = sub.add_parser("step", help="execute the next task")
@@ -439,10 +427,6 @@ def main(argv: list[str] | None = None) -> int:
     if args.taxonomy:
         cfg.taxonomy = Path(args.taxonomy).expanduser()
     cfg.ensure()
-    chosen = getattr(args, "router_sub", None) or args.router
-    model = getattr(args, "model_sub", None) or args.model
-    if chosen == "ollama":
-        cfg.router = intelligence.OllamaRouter(model=model)
     try:
         return args.func(args, cfg)
     except FileNotFoundError as exc:

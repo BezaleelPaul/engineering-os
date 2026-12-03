@@ -52,9 +52,10 @@ capabilities, not agents.
 5. **No distributed infrastructure yet.** SQLite + FTS5 + local processes. A
    queue, graph database or vector store is added only when a measured limit is
    hit.
-6. **Model-independent.** The orchestrator calls a `ModelRouter` interface.
-   LiteLLM/Ollama/hosted models are interchangeable implementations; nothing in
-   the substrate imports a provider SDK.
+6. **Model-free substrate.** Planning, retrieval, the graph, memory and
+   execution use no model. A local-model router was evaluated (35% vs 70%) and
+   removed; the evidence is kept in `benchmarks/results/`. If a router returns,
+   it returns behind the same measured gate.
 7. **Internal first.** The first customer is our own engineering work. The
    commercial platform is a later deployment of the same substrate, not a fork.
 
@@ -76,7 +77,7 @@ capabilities, not agents.
 | Memory | **implemented** — evidence-tagged records, retrieval, guard on `verified` |
 | Capability runtime | **implemented** — sandboxed `tools/` execution with run log |
 | Specialist teams | **implemented (deterministic)** — objective → skills → roles; no LLM |
-| Intelligence | **implemented (opt-in)** — `OllamaRouter` over HTTP; keyword fallback stays the default |
+| Intelligence | **absent by decision** — no model in the runtime; a local router was evaluated and removed |
 | Orchestrator | **implemented** — plan → execute → verify → remember, project state, resumable |
 | Research lab | out of scope for v1 |
 
@@ -90,27 +91,19 @@ capabilities, not agents.
 Each requires the previous layer to have measured evidence. Building them now
 would produce a demo, not an operating system.
 
-## Addendum — the router is measured, not assumed
+## Addendum — the router experiment (closed)
 
-`ModelRouter` is implemented against Ollama's `/api/chat` with `temperature=0`,
-a timeout, and no provider SDK. It is **opt-in** (`--router ollama`); the
-deterministic matcher remains the default.
+A local 3B model was wired behind a `ModelRouter` boundary and measured on 20
+objectives in three strata. It scored 35% top-1 versus 70% for the deterministic
+matcher: easy 25% vs 100%, adversarial 33% vs 83%, multi-domain 50% vs 17%. The
+gate was "beat 70% without regressing easy"; it failed both parts.
 
-Planning is a two-stage process: keyword scoring produces 12 candidates, then the
-model picks up to 3 ids from that list. If the model is unavailable, returns
-prose, or names an id outside the candidates, the plan falls back to keywords.
-A model outage degrades planning quality; it cannot break the OS.
-
-`benchmarks/objectives.json` holds 20 objectives in three strata: easy,
-adversarial (where the literal keyword is the wrong answer), and multi-domain.
-`scripts/eval_router.py` reports top-1 accuracy per stratum for both arms. The
-keyword baseline is recorded before the router is allowed to gate anything.
-
-**Outcome:** the 3B local model scored 35% versus 70% for keywords, regressing
-easy objectives from 100% to 25%. It does not ship. The only positive signal is
-multi-domain (17% → 50%), which motivates a hybrid that consults the model only
-when keyword confidence is low. That hypothesis must be tested on a development
-set; this 20-objective set is now the test set.
+The router code was deleted rather than left dormant. Objectives, raw JSON and
+the report remain in `benchmarks/` as evidence, and the 20 objectives are now a
+held-out test set. The open question is narrow: whether a hybrid that consults a
+model only when keyword confidence is low can capture the multi-domain gain
+(17% → 50%) without touching the easy stratum. That needs a development set and
+a stronger model than a 3B coder model.
 
 ## Success criteria for v1
 
@@ -151,9 +144,10 @@ A second matcher lesson from the AI chain: `"train a deep learning model and
 check gradients"` matched `ai.math-foundations`, not `ai.deep-learning`, because
 the word *gradients* is stronger in the math skill. Rewording to
 `"train a neural network with gradient descent"` matched correctly. Keyword
-scoring cannot infer intent; this is the concrete case for `ModelRouter`, and the
-reason its evaluation set must include objectives where the target is not the
-most literally-matching word.
+scoring cannot infer intent. That case motivated the router experiment; after it
+failed, the objective was reworded to match the capability (`train a neural
+network with gradient descent`). The lesson stands: an evaluation set must
+include objectives where the target is not the most literally-matching word.
 
 A registry fix landed alongside it: skill identity is the directory name, not
 frontmatter `name`. Several third-party Flutter skills declare a generic

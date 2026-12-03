@@ -155,37 +155,17 @@ project 7: verified                  # 3/3 tasks
 
 Three domains now verify with the same substrate: hardware, software, AI.
 
-## Planning router (opt-in, measured)
+## Planning (no model in the loop)
 
-```sh
-engos plan "..." --router ollama          # local model via Ollama
-python3 scripts/eval_router.py            # keyword baseline
-python3 scripts/eval_router.py --router ollama
-```
+Planning is deterministic: title/id scoring over the taxonomy, with skill text as
+a secondary signal, then prerequisite expansion. It is fast (7 ms), reproducible,
+and fails visibly.
 
-Candidate selection is two-stage: keyword scoring narrows 146 subdomains to 12,
-then the model picks from that list. Any failure (model down, prose output,
-unknown id) falls back to the keyword matcher.
-
-Baseline on the 20-objective set (`benchmarks/objectives.json`):
-
-| Stratum | Keyword accuracy |
-|---|---:|
-| easy (8) | 100% |
-| adversarial (6) | 83% |
-| multi-domain (6) | 17% |
-| **all** | **70%** |
-
-The multi-domain failures are instructive: "audit an ERC20 token" picks
-`res.literature-review`, "set up CI" picks `se.testing`, "size a heatsink" picks
-`hw.cpu-microarchitecture`. Intent is not the same as topic.
-
-**Router result (3B local model): 35% overall vs 70% keyword — it fails the
-gate.** Easy regressed 100% → 25%; multi-domain improved 17% → 50%. It stays
-opt-in and experimental, with the evidence in
-[`benchmarks/results/router-2026-12-03.md`](benchmarks/results/router-2026-12-03.md).
-The 20-objective set is now a held-out test set; prompt iteration needs its own
-development set.
+A local 3B model was evaluated as a router and **rejected**: 35% top-1 accuracy
+against 70% for the matcher, with easy objectives regressing from 100% to 25%.
+It did improve multi-domain objectives (17% to 50%), which is recorded as the one
+open hypothesis. The router code was removed rather than left dormant; the data
+is kept in `benchmarks/results/` and the 20 objectives remain a held-out test set.
 
 ## Design rules
 
@@ -196,8 +176,8 @@ development set.
    confidence in the wording.
 4. A tool runs only from its own `tools/` directory, with a timeout and an audit
    record.
-5. No LLM is imported by the substrate. A `ModelRouter` plugs in at the
-   orchestrator boundary; retrieval and planning work without it.
+5. No LLM is imported by the substrate. A router was evaluated and removed;
+   retrieval, planning and execution work without one.
 
 ## Tests
 
