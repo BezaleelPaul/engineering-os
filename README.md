@@ -96,6 +96,27 @@ ee.circuit-fundamentals  blocked  missing prerequisite skills: xd.applied-physic
 el.pcb-design            blocked  missing prerequisite skills: el.digital-logic
 ```
 
+### First fully verified chain
+
+```
+$ engos plan "design a controlled impedance USB board" --depth 2
+1. [verify] xd.applied-physics       -> applied-physics
+2. [verify] ee.circuit-fundamentals  -> circuit-analysis
+3. [verify] el.digital-logic         -> digital-logic
+4. [verify] el.pcb-design            -> pcb-impedance-design
+
+$ engos work
+xd.applied-physics       verified  exit=0
+ee.circuit-fundamentals  verified  exit=0
+el.digital-logic         verified  exit=0
+el.pcb-design            verified  exit=0
+
+project 3: verified
+```
+
+Four capability suites, zero assumptions, zero gaps. The same objective ended
+`partial` yesterday because the two foundation skills did not exist yet.
+
 ## Design rules
 
 1. Skills are capabilities; specialists are roles. A role loads skills; it is not

@@ -129,6 +129,20 @@ Project states: `planned → active → verified | partial | failed`.
 - `partial`: terminal work plus any blocked task or assumption.
 - `failed`: any acceptance check failed.
 
-Today no project can reach `verified` for a hardware objective because
-`xd.applied-physics` and `el.digital-logic` have no skills. That is the correct
-output of a truthful gate, and the next authoring work.
+At the time of writing, the first hardware objective has been verified
+end-to-end after authoring the two missing foundations:
+
+```
+$ engos plan "design a controlled impedance USB board" --depth 2
+1. [verify] xd.applied-physics       -> applied-physics
+2. [verify] ee.circuit-fundamentals  -> circuit-analysis
+3. [verify] el.digital-logic         -> digital-logic
+4. [verify] el.pcb-design            -> pcb-impedance-design
+
+$ engos work --limit 6
+project 3: verified        # 4/4 tasks, 0 assumptions, 0 gaps
+```
+
+Before those two skills existed the same objective ended `partial` with
+`missing prerequisite skills: xd.applied-physics, el.digital-logic`. The gate
+did its job: it named the missing work instead of papering over it.
