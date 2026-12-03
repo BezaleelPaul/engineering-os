@@ -378,9 +378,9 @@ $ engos plan "budget the control loop latency for a mechatronic device" --depth 
 project 31: verified                 # 14/14
 ```
 
-Thirteen complete divisions: computer science, software, AI, data, systems,
-electrical, electronics, mechanical, materials, robotics, cross-disciplinary,
-research and tools.
+Fifteen complete divisions: computer science, software, AI, data, systems,
+hardware, electrical, electronics, mechanical, materials, robotics,
+industrial, cross-disciplinary, research and tools.
 
 ### Robotics: estimation, SLAM, planning
 
@@ -531,6 +531,20 @@ project 79: verified   # thermal budget, 5/5
 Hardware is **4/8**. Memory, I/O, motherboard integration and bring-up depend on
 the architecture skill and are reachable now; `hw.thermal-mechanical` also unblocks
 `semi.packaging`.
+
+And closes:
+
+```
+project 80: verified   # AMAT, 7/7
+project 81: verified   # PCIe bandwidth, 10/10
+project 82: verified   # VRM phases, 12/12
+project 83: verified   # DPPM, 18/18
+```
+
+**Hardware is 8/8**, the fifteenth complete division. The shared catalog already
+had a `motherboard-design` skill, so the installer refused ours; it was renamed
+`motherboard-integration` rather than overwriting. The taxonomy id is still
+`hw.motherboard-design`.
 
 ## Planning (no model in the loop)
 
